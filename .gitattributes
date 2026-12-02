@@ -1,0 +1,4 @@
+# Release verification hashes exact bytes. Never rewrite these files at checkout.
+traffic_system/configs/** -text whitespace=cr-at-eol
+traffic_system/data/processed/** -text whitespace=cr-at-eol
+traffic_system/data/raw/study/places_gazetteer.csv -text whitespace=cr-at-eol

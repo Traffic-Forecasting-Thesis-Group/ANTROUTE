@@ -86,5 +86,10 @@ def test_traffic_table_content_digest_is_verified(monkeypatch, tmp_path):
     # Same size, different content: a size check alone would pass.
     data = table.read_bytes()
     table.write_bytes(data.replace(b"0.100000", b"0.900000"))
+    # Windows can give rapid writes the same timestamp. This is a new file version
+    # for the digest cache, even when the filesystem clock has not ticked yet.
+    import os
+    stat = table.stat()
+    os.utime(table, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000_000))
     assert len(table.read_bytes()) == len(data)
     assert not study_policy.traffic_table_verified(index)

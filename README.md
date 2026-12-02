@@ -10,6 +10,53 @@ Read [input feature preprocessing](traffic_system/docs/feature_preprocessing.md)
 
 ## Build and run
 
+### Groupmates: install the complete prepared system
+
+Use the **`antroute-live` branch**. The default `main` branch may contain an older system.
+Install **Python 3.12** and **Node.js 22.12 or newer**, with both added to PATH.
+Allow **30 GB of free disk space** for the data, download cache, and dependencies.
+Run these commands in PowerShell, Terminal, or Command Prompt:
+
+```sh
+git clone --branch antroute-live https://github.com/Traffic-Forecasting-Thesis-Group/ANTROUTE.git
+cd ANTROUTE
+python scripts/setup.py
+python scripts/start.py
+```
+
+On macOS/Linux, use `python3.12` if `python` is not Python 3.12.
+Setup creates a separate Python environment, installs frontend and backend dependencies,
+creates local configuration from templates, builds the frontend, downloads the prepared
+data from [the team data release](https://github.com/Traffic-Forecasting-Thesis-Group/ANTROUTE/releases/tag/team-data-2026-12-02),
+and checks both routing releases against their original calibration hashes.
+The first setup downloads several GB and can take a while. If a download fails, rerun the same command;
+completed parts are reused and partial downloads are resumed when the server supports it.
+
+Start opens **http://127.0.0.1:5173/** and runs both services. Keep its terminal open;
+**Ctrl+C** stops both. Repeat only `python scripts/start.py` on subsequent runs.
+Both historical mode and saved live mode are included. Saved live captures retain their original
+observation dates; this installation does not fetch present-day traffic automatically.
+No HERE or Weatherstack credentials are needed for the included data.
+Without an optional Google Maps browser key, the built-in map preview and place search remain available.
+To enable Google Maps, add your own browser key to `frontend/.env.local` and restart.
+Existing `.env` files are preserved. The team launcher disables collection for its backend process,
+including on a machine with existing provider keys. The designated collection PC can continue
+using the direct backend/collection commands below.
+
+For a smaller installation that only needs saved live mode, use `python scripts/setup.py --live-only`;
+this skips the 16 GB historical traffic table. Run setup again without that flag to enable historical mode.
+To verify data later, run `python scripts/team_data.py verify` (add `--live-only` for a live-only installation).
+Keep the data manifest and code on the same branch; if configuration hashes differ, use a fresh clone.
+On updates, run `git pull` followed by `python scripts/setup.py` again.
+
+Do not commit API keys, Python environments, `node_modules`, or the downloaded cache.
+Required data is shared through versioned release assets, whose SHA-256 hashes are pinned in
+`traffic_system/configs/team_data.json`. ZIP parts are downloaded and extracted automatically;
+do not unpack the individual parts manually. After installation, the ignored `.antroute/cache`
+folder can be removed to recover disk space; the extracted runtime data must stay in place.
+
+### Developers: rebuild from source inputs
+
 From `traffic_system` with the Python environment installed:
 
 ```powershell

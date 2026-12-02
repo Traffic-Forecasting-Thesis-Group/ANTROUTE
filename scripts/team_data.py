@@ -6,7 +6,6 @@ import bisect
 import hashlib
 import io
 import json
-import os
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
@@ -122,7 +121,7 @@ def valid_file(path, entry):
     return path.is_file() and path.stat().st_size == entry["bytes"] and digest(path) == entry["sha256"]
 
 
-def pack(tag, folder):
+def pack(tag, folder, selected=None):
     folder.mkdir(parents=True, exist_ok=True)
     groups = {
         "networks": ["traffic_system/data/processed/" + name for name in
@@ -133,7 +132,14 @@ def pack(tag, folder):
     }
     if not groups["captures"]:
         raise ValueError("No saved live captures to share")
-    manifest = {"version": 1, "repository": REPOSITORY, "tag": tag, "groups": {}, "repository_files": {}}
+    if selected:
+        groups = {name: value for name, value in groups.items() if name in selected}
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        if manifest["tag"] != tag:
+            raise ValueError("Partial repack requires the existing release tag")
+        manifest["repository_files"] = {}
+    else:
+        manifest = {"version": 1, "repository": REPOSITORY, "tag": tag, "groups": {}, "repository_files": {}}
     tracked = subprocess.check_output(["git", "ls-files", "traffic_system/configs", "traffic_system/data/processed",
                                        "traffic_system/data/raw/study/places_gazetteer.csv"], cwd=ROOT, text=True)
     for name in tracked.splitlines():
@@ -178,6 +184,11 @@ def download(url, path, entry):
         print(f"Cached: {path.name}", flush=True)
         return
     temporary = path.with_suffix(path.suffix + ".partial")
+    if valid_file(temporary, entry):
+        temporary.replace(path)
+        return
+    if temporary.exists() and temporary.stat().st_size >= entry["bytes"]:
+        temporary.unlink()
     for attempt in range(3):
         try:
             start = temporary.stat().st_size if temporary.exists() else 0
@@ -242,10 +253,17 @@ def install(root, manifest, live_only=False, offline=False):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 temporary = target.with_name(target.name + ".installing")
                 value = hashlib.sha256()
+                extracted, reported = 0, 0
+                if item.file_size >= 1024 ** 3:
+                    print(f"Extracting {target.name} ({item.file_size / 1e9:.1f} GB)...", flush=True)
                 with archive.open(item) as source, temporary.open("wb") as output:
                     for block in iter(lambda: source.read(4 * 1024 * 1024), b""):
                         output.write(block)
                         value.update(block)
+                        extracted += len(block)
+                        if extracted - reported >= 1024 ** 3:
+                            reported = extracted
+                            print(f"  {extracted / 1e9:.1f}/{item.file_size / 1e9:.1f} GB extracted", flush=True)
                 if value.hexdigest() != bundle["files"][item.filename]["sha256"]:
                     temporary.unlink(missing_ok=True)
                     raise ValueError(f"Extracted checksum mismatch: {item.filename}")
@@ -259,11 +277,13 @@ def main():
     parser.add_argument("--tag", default="team-data-2026-12-02")
     parser.add_argument("--output", type=Path, default=ROOT / ".antroute/release")
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--group", action="append", choices=("networks", "captures", "historical"),
+                        help="Maintainers: repack only this group using the existing manifest")
     parser.add_argument("--live-only", action="store_true", help="Skip the 16 GB historical traffic table")
     args = parser.parse_args()
     try:
         if args.command == "pack":
-            pack(args.tag, args.output)
+            pack(args.tag, args.output, args.group)
         else:
             manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
             install(args.root.resolve(), manifest, args.live_only, args.command == "verify")
