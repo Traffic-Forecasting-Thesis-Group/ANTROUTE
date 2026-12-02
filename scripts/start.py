@@ -38,7 +38,9 @@ def main():
                                          cwd=backend, env=environment, **options))
         children.append(subprocess.Popen([npm, "run", "dev", "--", "--host", "127.0.0.1"], cwd=ROOT / "frontend", **options))
         print("Starting ANTROUTE at http://127.0.0.1:5173/ (saved data; collection disabled). Ctrl+C stops both services.", flush=True)
-        deadline = time.monotonic() + 180
+        # A slower disk can take several minutes to verify the 16 GB historical table.
+        deadline = time.monotonic() + 900
+        last_notice = time.monotonic()
         opened = False
         while True:
             for child in children:
@@ -55,6 +57,9 @@ def main():
                 except OSError:
                     if time.monotonic() > deadline:
                         raise RuntimeError("Startup timed out. Run python scripts/setup.py again to check the installation.") from None
+                    if time.monotonic() - last_notice >= 30:
+                        print("Still starting; checking the prepared data...", flush=True)
+                        last_notice = time.monotonic()
             time.sleep(1)
     except KeyboardInterrupt:
         print("\nStopping ANTROUTE...")

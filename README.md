@@ -34,6 +34,7 @@ completed parts are reused and partial downloads are resumed when the server sup
 
 Start opens **http://127.0.0.1:5173/** and runs both services. Keep its terminal open;
 **Ctrl+C** stops both. Repeat only `python scripts/start.py` on subsequent runs.
+Startup verifies the prepared data and can take several minutes on a slower disk.
 Both historical mode and saved live mode are included. Saved live captures retain their original
 observation dates; this installation does not fetch present-day traffic automatically.
 No HERE or Weatherstack credentials are needed for the included data.
