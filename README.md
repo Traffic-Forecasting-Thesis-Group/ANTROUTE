@@ -88,6 +88,8 @@ Choose an origin and destination, a study date, local hour, and historical weath
 
 ## Live data (HERE traffic and incidents, Weatherstack weather)
 
+To run the website with current provider collection on the collection PC, use **`python scripts/start.py --live`** from the repository root. This explicitly enables live mode and collection for its backend, including when the saved-data configuration disables collection. Existing provider keys in `traffic_system/.env` are required. Traffic and incidents are collected every 15 minutes and weather hourly while the system runs. New captures are appended; the original calibration and frozen November evaluation are retained. Without `--live`, the launcher continues to use saved data only.
+
 The served release is now live (`ANTROUTE_MODE=live`, the default; set `historical` for the June 2025 – May 2026
 estimation release). Put `HERE_API_KEY` and `WEATHERSTACK_API_KEY` in `traffic_system/.env`.
 
@@ -126,6 +128,12 @@ Calibration is fitted on development dates only. Declare `calibration_split` (de
 - Historical outputs of earlier contracts are kept in `traffic_system/outputs/archive/`.
 
 See [architecture](traffic_system/docs/aco_system_architecture.md#algorithms) for how the three differ.
+
+## On-road GPS and PDF reports
+
+The planner now includes **On-road navigation**: enable GPS, select ANTROUTE or the Cheng baseline, and start/finish a recorded drive identified by its origin and destination. The map follows the device and shows a GPS trail, route progress, and current/next road. **Download route PDF** preserves both model predictions and their ten-criterion explanations; **Download drive PDF** adds recorded measurements and notes. CSV/JSON GPS evidence is also available.
+
+Phone GPS requires a trusted HTTPS address and location permission. The app supports a same-origin `/api` proxy and optional TLS certificates; see [phone setup, recording behavior, and PDF contents](traffic_system/docs/on_road_navigation.md). Saved traffic captures remain dated: moving GPS does not refresh traffic. This is foreground route following, without automatic rerouting or voice guidance.
 
 ## Verify
 

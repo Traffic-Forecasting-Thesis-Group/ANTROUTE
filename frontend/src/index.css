@@ -111,13 +111,11 @@ button:disabled { cursor: default; opacity: .6; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .place-input { position: relative; margin-bottom: 8px; }
 .place-field { display: flex; align-items: center; gap: 10px; height: var(--control); padding: 0 6px 0 var(--pad); border: 1px solid; border-radius: 10px; }
-.place-input.origin .place-field { background: white; border-color: #b9cbfb; }
-.place-input.stop .place-field { background: #fff8e8; border-color: #f6e2ae; }
+.place-input .place-field { background: white; border-color: #b9cbfb; }
 .place-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #3b6cf02e; }
 .place-field input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; font-size: 13px; }
 .place-field input:focus { box-shadow: none; }
-.origin-icon { flex: none; width: 19px; height: 19px; color: var(--accent); }
-.stop-number { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fde9b8; color: #a16207; font-size: 11px; font-weight: 700; }
+.place-icon { flex: none; width: 19px; height: 19px; color: var(--accent); }
 .place-actions { display: flex; gap: 2px; }
 .icon-button { width: 28px; height: 28px; margin: 0; padding: 0; border-radius: 8px; background: transparent; color: #94a3b8; }
 .icon-button svg { width: 17px; height: 17px; }
@@ -174,6 +172,21 @@ button:disabled { cursor: default; opacity: .6; }
 .attribution { font-size: 11px; color: var(--muted); margin-bottom: 0; }
 
 /* Route cards */
+.drive-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin: 12px 0; }
+.drive-controls button { width: auto; margin: 0; }
+.drive-controls label { margin: 0; min-width: 150px; }
+.drive-notice { padding: 12px; background: #fff7df; color: #754c00; border-radius: 8px; overflow-wrap: anywhere; }
+.drive-guidance { font-size: 18px; font-weight: 600; padding: 14px; background: var(--accent-soft); border-radius: 10px; }
+.drive-record { margin-top: 18px; }
+.drive-stats { display: flex; flex-wrap: wrap; gap: 18px; margin: 12px 0; }
+.drive-stats dt { color: var(--muted); font-size: 12px; }
+.drive-stats dd { margin: 4px 0; font-weight: 600; }
+.navigation-panel textarea { width: 100%; min-height: 80px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.gps-marker { color: #0284c7; background: white; border: 2px solid #0284c7; border-radius: 50%; padding: 3px 7px; font-size: 22px; box-shadow: 0 1px 6px #0004; }
+.navigation-panel { overflow-wrap: anywhere; }
+.sidebar .navigation-panel { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.sidebar .drive-controls > button, .sidebar .drive-controls > label { flex: 1 1 100%; min-width: 0; }
+@media (max-width: 640px) { .drive-controls > button, .drive-controls > label { flex: 1 1 145px; min-width: 0; } }
 .route-summary { background: #f8faff; }
 .route-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .route-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: white; border: 1px solid var(--line); border-radius: 14px; }

@@ -1,7 +1,8 @@
-"""Run both ANTROUTE services: python scripts/start.py. Ctrl+C stops both."""
+"""Run ANTROUTE with saved data, or use --live to collect current provider data. Ctrl+C stops both."""
 from __future__ import annotations
 
 import os
+import argparse
 from pathlib import Path
 import shutil
 import socket
@@ -23,6 +24,9 @@ def free_port(port):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", action="store_true", help="Enable current HERE traffic/incident and Weatherstack collection while running")
+    args = parser.parse_args()
     backend = ROOT / "traffic_system"
     python = backend / ".venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
     npm = shutil.which("npm.cmd" if sys.platform == "win32" else "npm")
@@ -31,13 +35,16 @@ def main():
     for port in (8000, 5173):
         free_port(port)
     children = []
-    environment = {**os.environ, "ANTROUTE_COLLECT": "0"}
+    environment = {**os.environ, "ANTROUTE_COLLECT": "1" if args.live else "0"}
+    if args.live:
+        environment["ANTROUTE_MODE"] = "live"
     options = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
     try:
         children.append(subprocess.Popen([str(python), "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"],
                                          cwd=backend, env=environment, **options))
         children.append(subprocess.Popen([npm, "run", "dev", "--", "--host", "127.0.0.1"], cwd=ROOT / "frontend", **options))
-        print("Starting ANTROUTE at http://127.0.0.1:5173/ (saved data; collection disabled). Ctrl+C stops both services.", flush=True)
+        mode = "live collection: traffic every 15 minutes, weather hourly" if args.live else "saved data; collection disabled"
+        print(f"Starting ANTROUTE at http://127.0.0.1:5173/ ({mode}). Ctrl+C stops both services.", flush=True)
         # A slower disk can take several minutes to verify the 16 GB historical table.
         deadline = time.monotonic() + 900
         last_notice = time.monotonic()

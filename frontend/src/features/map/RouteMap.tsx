@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { APIProvider, AdvancedMarker, InfoWindow, Map, Pin, useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
 import type { BoundaryGeometry, RoadSelection, StudyNode, DatasetMap, RouteExplanation } from '../../api/routeService';
 import { StretchCard, stretchColor, stretchLetter, stretchReason } from './RouteExplanation';
+import type { GpsFix } from '../navigation/drive';
 
 interface MapProps {
   geometry: [number, number][];
@@ -16,6 +17,33 @@ interface MapProps {
   explanation?: RouteExplanation | null;
   focusedStretch?: number | null;
   onFocusStretch?: (index: number | null) => void;
+  navigationFix?: GpsFix | null;
+  gpsTrail?: GpsFix[];
+  followLocation?: boolean;
+}
+
+function GpsOverlay({ navigationFix, gpsTrail, followLocation }: Pick<MapProps, 'navigationFix' | 'gpsTrail' | 'followLocation'>) {
+  const map = useMap(), maps = useMapsLibrary('maps');
+  useEffect(() => {
+    if (!map || !navigationFix || !followLocation) return;
+    map.panTo({ lat: navigationFix.latitude, lng: navigationFix.longitude });
+    if ((map.getZoom() ?? 0) < 16) map.setZoom(16);
+  }, [map, navigationFix, followLocation]);
+  useEffect(() => {
+    if (!map || !maps || !navigationFix) return;
+    const circle = new maps.Circle({ map, center: { lat: navigationFix.latitude, lng: navigationFix.longitude },
+      radius: navigationFix.accuracy, fillColor: '#0284c7', fillOpacity: .12, strokeWeight: 1, strokeColor: '#0284c7', clickable: false });
+    return () => circle.setMap(null);
+  }, [map, maps, navigationFix]);
+  useEffect(() => {
+    if (!map || !maps || !gpsTrail?.length) return;
+    const trail = new maps.Polyline({ map, path: gpsTrail.map(p => ({ lat: p.latitude, lng: p.longitude })),
+      strokeColor: '#15803d', strokeWeight: 4, zIndex: 35 });
+    return () => trail.setMap(null);
+  }, [map, maps, gpsTrail]);
+  return navigationFix ? <AdvancedMarker position={{ lat: navigationFix.latitude, lng: navigationFix.longitude }} zIndex={50} title="Your GPS location">
+    <div className="gps-marker" style={{ transform: `rotate(${navigationFix.heading ?? 0}deg)` }}>▲</div>
+  </AdvancedMarker> : null;
 }
 
 export const ROUTE_COLOR = '#4475f2';
@@ -82,12 +110,13 @@ function Overlays({ geometry, baselineGeometry, boundaries, closures, datasetMap
   return null;
 }
 
-function NetworkPreview({ geometry, baselineGeometry, boundaries, origin, destinations, closures, datasetMap, explanation, onPick, disabled }: MapProps) {
+function NetworkPreview({ geometry, baselineGeometry, boundaries, origin, destinations, closures, datasetMap, explanation, onPick, disabled, navigationFix, gpsTrail, followLocation }: MapProps) {
   const coordinates = Object.values(boundaries).flatMap(boundary => rings(boundary).flat());
-  const west = coordinates.length ? Math.min(...coordinates.map(point => point[0])) - .005 : 120.94;
-  const east = coordinates.length ? Math.max(...coordinates.map(point => point[0])) + .005 : 121.14;
-  const south = coordinates.length ? Math.min(...coordinates.map(point => point[1])) - .005 : 14.515;
-  const north = coordinates.length ? Math.max(...coordinates.map(point => point[1])) + .005 : 14.665;
+  const following = navigationFix && followLocation;
+  const west = following ? navigationFix.longitude - .006 : coordinates.length ? Math.min(...coordinates.map(point => point[0])) - .005 : 120.94;
+  const east = following ? navigationFix.longitude + .006 : coordinates.length ? Math.max(...coordinates.map(point => point[0])) + .005 : 121.14;
+  const south = following ? navigationFix.latitude - .0045 : coordinates.length ? Math.min(...coordinates.map(point => point[1])) - .005 : 14.515;
+  const north = following ? navigationFix.latitude + .0045 : coordinates.length ? Math.max(...coordinates.map(point => point[1])) + .005 : 14.665;
   const project = ([lng, lat]: number[]) => [(lng - west) / (east - west) * 800, (north - lat) / (north - south) * 620];
   const points = (coordinates: number[][]) => coordinates.map(point => project(point).join(',')).join(' ');
   return <svg viewBox="0 0 800 620" className="network-preview" aria-label="Study boundary map. Click to select a road location."
@@ -107,6 +136,7 @@ function NetworkPreview({ geometry, baselineGeometry, boundaries, origin, destin
     {closures.map(road => <polyline key={road.id} points={points(road.geometry)} fill="none" stroke="#dc2626" strokeWidth="5" />)}
     <polyline points={points(baselineGeometry)} fill="none" stroke={BASELINE_COLOR} strokeWidth="7" />
     <polyline points={points(geometry)} fill="none" stroke={ROUTE_COLOR} strokeWidth="4" />
+    {gpsTrail && <polyline points={points(gpsTrail.map(f => [f.longitude, f.latitude]))} fill="none" stroke="#15803d" strokeWidth="3" />}
     {explanation?.stretches.map((stretch, index) => <g key={index}>
       <polyline points={points(stretch.alternative.geometry)} fill="none" stroke={stretchColor(stretch)} strokeWidth="4" strokeDasharray="6 5" />
       <g transform={`translate(${project(stretch.marker).join(',')})`}><circle r="9" fill={stretchColor(stretch)} stroke="white" strokeWidth="2" />
@@ -118,6 +148,11 @@ function NetworkPreview({ geometry, baselineGeometry, boundaries, origin, destin
       {index > 0 && <text y="4" textAnchor="middle" fontSize="10" fontWeight="700" fill="white">{index}</text>}
       <text y="-15" textAnchor="middle" fontSize="13" fontWeight="700">{index === 0 ? 'Start' : `Destination ${index}`}</text>
     </g>)}
+    {navigationFix && <g data-testid="gps-map-marker" data-latitude={navigationFix.latitude} data-longitude={navigationFix.longitude} transform={`translate(${project([navigationFix.longitude, navigationFix.latitude]).join(',')})`}>
+      <circle r={Math.min(100, navigationFix.accuracy / 111195 / (east - west) * 800)} fill="#0284c7" opacity=".15" />
+      <circle r="9" fill="#0284c7" stroke="white" strokeWidth="3"><title>Your GPS location</title></circle>
+      <text y="-17" textAnchor="middle" fontSize="14" fontWeight="700">You</text>
+    </g>}
     <text x="16" y="600" fontSize="12" fill="#475569">Study boundaries and route · © OpenStreetMap contributors · map preview</text>
   </svg>;
 }
@@ -150,6 +185,7 @@ export default function RouteMap(props: MapProps) {
       if (!props.disabled && event.detail.latLng) props.onPick(event.detail.latLng.lat, event.detail.latLng.lng);
     }}>
     <Overlays {...props} />
+    <GpsOverlay {...props} />
     {props.explanation && <StretchMarkers explanation={props.explanation} open={props.focusedStretch ?? null} setOpen={props.onFocusStretch ?? (() => undefined)} />}
     {props.origin && <AdvancedMarker position={{ lat: props.origin.latitude, lng: props.origin.longitude }} title="Start location"><Pin background="#15803d" borderColor="#166534" glyphColor="white" /></AdvancedMarker>}
     {props.destinations.map((stop, index) => <AdvancedMarker key={`${index}-${stop.id}`} position={{ lat: stop.latitude, lng: stop.longitude }} title={`Destination ${index + 1}`}><Pin background="#be123c" borderColor="#9f1239" glyphColor="white" glyph={String(index + 1)} /></AdvancedMarker>)}

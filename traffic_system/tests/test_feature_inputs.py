@@ -82,6 +82,40 @@ def test_weather_provider_errors_never_echo_key(monkeypatch):
     assert secret not in str(error.value)
 
 
+def test_weather_retries_temporary_throttling_with_provider_delay(monkeypatch):
+    from types import SimpleNamespace
+    import src.routing.weather as weather_module
+    sleeps, calls = [], []
+    responses = iter([
+        SimpleNamespace(status_code=429, headers={"Retry-After": "3"}, json=lambda: {"error": {"code": 429}}),
+        SimpleNamespace(status_code=200, json=lambda: {"current": {"precip": 0}, "location": {}}),
+    ])
+    monkeypatch.setenv("WEATHERSTACK_API_KEY", "test-key")
+    monkeypatch.setattr(weather_module.time, "sleep", sleeps.append)
+    def fetch(*args, **kwargs):
+        calls.append(kwargs)
+        return next(responses)
+    monkeypatch.setattr(weather_module.requests, "get", fetch)
+    result = fetch_current_weather({"Manila": mapping(box(120, 14, 121, 15))})
+    assert result["cities"]["Manila"]["current"]["precip"] == 0
+    assert sleeps == [3] and len(calls) == 2
+
+
+def test_weather_does_not_retry_exhausted_monthly_allowance(monkeypatch):
+    from types import SimpleNamespace
+    import src.routing.weather as weather_module
+    calls, sleeps = [], []
+    monkeypatch.setenv("WEATHERSTACK_API_KEY", "test-key")
+    monkeypatch.setattr(weather_module.time, "sleep", sleeps.append)
+    def fetch(*args, **kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(status_code=429, headers={}, json=lambda: {"error": {"code": 104}})
+    monkeypatch.setattr(weather_module.requests, "get", fetch)
+    with pytest.raises(RuntimeError, match="HTTP 429"):
+        fetch_current_weather({"Manila": mapping(box(120, 14, 121, 15))})
+    assert len(calls) == 1 and sleeps == []
+
+
 def test_current_weather_age_and_refresh_cooldown(network, tmp_path, monkeypatch):
     path = tmp_path / "weather.json"
     monkeypatch.setenv("WEATHER_SNAPSHOT_PATH", str(path))

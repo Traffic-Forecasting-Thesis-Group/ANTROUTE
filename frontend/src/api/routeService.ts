@@ -159,7 +159,8 @@ export interface TripResult {
   algorithm: { name: Algorithm; description: string };
   decision: Decision;
   contributions: FeatureContribution[];
-  route: { node_ids: string[]; road_ids: string[]; geometry: [number, number][]; road_names: string[] };
+  route: { node_ids: string[]; road_ids: string[]; geometry: [number, number][]; road_names: string[];
+    segments?: { road_id: string; road_name: string; distance_m: number; geometry_start: number; geometry_end: number }[] };
   trip: { departure: string; travel_time_s: number; stops: string[]; stop_arrival_minutes: number[];
     changes_without_replanning: { at_minute: number; change: string }[] };
   evaluation: {
@@ -198,7 +199,7 @@ export interface SopResults {
   };
 }
 
-const baseURL =(import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const baseURL =(import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
 /** A failed search or request, with the server's outcome (no_feasible_route, search_time_limit, search_exhausted, data_unavailable, ...). */
 export class RouteError extends Error {

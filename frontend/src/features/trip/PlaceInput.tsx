@@ -3,9 +3,10 @@ import type { ReactNode } from 'react';
 import { searchPlaces } from '../../api/routeService';
 import type { StudyNode } from '../../api/routeService';
 
-const originIcon = <svg viewBox="0 0 24 24" aria-hidden="true" className="origin-icon"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="12" cy="12" r="2.5" fill="currentColor" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
+const originIcon = <svg viewBox="0 0 24 24" aria-hidden="true" className="place-icon"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="12" cy="12" r="2.5" fill="currentColor" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
+const destinationIcon = <svg viewBox="0 0 24 24" aria-hidden="true" className="place-icon"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>;
 
-/** One trip row: the origin (target icon) or a numbered stop, with its own row actions. */
+/** Matching place fields, with a target for the origin and a pin for the destination. */
 export default function PlaceInput({ label, value, onSelect, placeholder, marker, actions }: {
   label: string; value: StudyNode | null; onSelect: (place: StudyNode | null) => void;
   placeholder: string; marker: 'origin' | number; actions?: ReactNode;
@@ -29,7 +30,7 @@ export default function PlaceInput({ label, value, onSelect, placeholder, marker
   return <div className={`place-input ${marker === 'origin' ? 'origin' : 'stop'}`} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
     <label htmlFor={id} className="visually-hidden">{label}</label>
     <div className="place-field">
-      {marker === 'origin' ? originIcon : <span className="stop-number" aria-hidden="true">{marker}</span>}
+      {marker === 'origin' ? originIcon : destinationIcon}
       <input id={id} required value={query} autoComplete="off" placeholder={placeholder} aria-controls={`${id}-results`}
         aria-expanded={open && results.length > 0} role="combobox"
         onFocus={() => setOpen(true)} onChange={event => { setQuery(event.target.value); onSelect(null); setOpen(true); }} />

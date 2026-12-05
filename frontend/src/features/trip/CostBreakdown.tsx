@@ -20,12 +20,14 @@ export default function CostBreakdown({ runs }: { runs: { name: string; color: s
   if (!withData.length) return null;
   const [first] = withData;
   return <>
-    <h3>What made up the path cost</h3>
-    <p className="muted">Path cost = Σ over the roads driven of Σ over the ten criteria of (fixed CRITIC weight × criterion ÷ development maximum).
+    <h3>Common evaluation breakdown</h3>
+    <p className="muted">ANTROUTE selects its route using ten criteria; Cheng selects its route using distance, travel time, and estimated traffic flow.
+      This table applies the common ten-criterion evaluation to both selected paths for comparison.
+      Common evaluation cost = Σ over the roads driven of Σ over the ten criteria of (fixed CRITIC weight × criterion ÷ development maximum).
       Criteria are additive (distance in km, travel time in min, encounters, and severities times length), so each row's route value is a total and
       each row's contribution is its part of the path cost; the contributions add up to the path cost. Values are scored when each road is entered,
       and values above the development maximum are not capped. Data sources count the roads (or road-end intersections) on the route that took each source.</p>
-    <div className="audit-table"><table className="cost-breakdown"><thead><tr><th>Criterion</th><th>CRITIC weight</th>
+    <div className="audit-table"><table className="cost-breakdown"><thead><tr><th>Criterion</th><th>Common evaluation weight</th>
       {withData.map(run => <th key={run.name}><span className="legend-dot" style={{ background: run.color }} />{run.name}: route value · contribution</th>)}
       <th>Where it came from</th></tr></thead><tbody>
       {first.trip.contributions.map((item, row) => <tr key={item.feature}>

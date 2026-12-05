@@ -520,8 +520,13 @@ def simulate_route_trip(request: TripRequest):
         network, request.origin, request.stops, departure, conditions.weather,
         conditions.closed_road_ids, request.events, request.algorithm, ACO, request.baseline, request.replan))
     coordinates = []
-    for road in result.roads:
+    navigation_segments = []
+    for road, entered, traversal_s, cost in zip(result.roads, result.entered_at_s, result.travel_time_s, result.path_costs):
+        start_index = max(0, len(coordinates) - 1)
         coordinates.extend(road.geometry if not coordinates else road.geometry[1:])
+        navigation_segments.append({"road_id": road.id, "road_name": road.name or "Unnamed road", "distance_m": road.distance_m,
+                                    "geometry_start": start_index, "geometry_end": len(coordinates) - 1,
+                                    "entered_at_minute": entered / 60, "travel_time_s": traversal_s, "path_cost": cost})
     evaluation = result.evaluation()
     initial = result.searches[0]
     decision = _remember(network, request.algorithm, request.baseline.mode if request.algorithm == "cheng" else "controlled",
@@ -538,8 +543,7 @@ def simulate_route_trip(request: TripRequest):
             "road_ids": [road.id for road in result.roads],
             "geometry": coordinates,
             "road_names": [road.name or road.id for road in result.roads],
-            "segments": [{"road_id": road.id, "entered_at_minute": entered / 60, "travel_time_s": seconds, "path_cost": cost}
-                         for road, entered, seconds, cost in zip(result.roads, result.entered_at_s, result.travel_time_s, result.path_costs)],
+            "segments": navigation_segments,
         },
         "trip": {"departure": departure.isoformat(), "travel_time_s": sum(result.travel_time_s),
                  "stops": request.stops, "stop_arrival_minutes": [seconds / 60 for seconds in result.stop_arrivals_s],

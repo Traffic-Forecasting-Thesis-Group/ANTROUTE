@@ -1,0 +1,5305 @@
+{
+  "generated_at": "2026-11-22T07:35:18.802270+08:00",
+  "backup": "data\\live\\closeout_2026-11-22\\study_backup.zip",
+  "backup_verified_files": 6394,
+  "periods": {
+    "collection": {
+      "flow": {
+        "expected": 2976,
+        "saved_in_period": 2808,
+        "missing_scheduled": 168
+      },
+      "incidents": {
+        "expected": 2976,
+        "saved_in_period": 2806,
+        "missing_scheduled": 170
+      },
+      "weather": {
+        "expected": 744,
+        "saved_in_period": 704,
+        "missing_scheduled": 43
+      }
+    },
+    "development": {
+      "flow": {
+        "expected": 1728,
+        "saved_in_period": 1591,
+        "missing_scheduled": 137
+      },
+      "incidents": {
+        "expected": 1728,
+        "saved_in_period": 1591,
+        "missing_scheduled": 137
+      },
+      "weather": {
+        "expected": 432,
+        "saved_in_period": 399,
+        "missing_scheduled": 35
+      }
+    },
+    "tuning": {
+      "flow": {
+        "expected": 192,
+        "saved_in_period": 192,
+        "missing_scheduled": 0
+      },
+      "incidents": {
+        "expected": 192,
+        "saved_in_period": 192,
+        "missing_scheduled": 0
+      },
+      "weather": {
+        "expected": 48,
+        "saved_in_period": 48,
+        "missing_scheduled": 0
+      }
+    },
+    "test": {
+      "flow": {
+        "expected": 1056,
+        "saved_in_period": 1025,
+        "missing_scheduled": 31
+      },
+      "incidents": {
+        "expected": 1056,
+        "saved_in_period": 1023,
+        "missing_scheduled": 33
+      },
+      "weather": {
+        "expected": 264,
+        "saved_in_period": 257,
+        "missing_scheduled": 8
+      }
+    }
+  },
+  "missing_slots": [
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T02:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T02:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T02:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T02:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T03:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T03:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T03:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T03:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T04:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T04:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T04:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T04:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T05:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T05:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T05:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T05:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T06:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T06:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T07:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T07:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T07:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T07:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T08:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T08:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T08:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T08:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T09:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T09:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T09:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T09:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T10:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T10:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T10:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T10:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T11:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T11:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T11:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T11:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T12:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T12:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T12:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T12:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T13:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T13:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T13:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T13:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T14:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T14:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T14:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T14:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T15:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T15:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T15:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T15:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T16:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T16:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T16:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T16:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T17:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T17:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T17:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T17:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T18:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T18:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T18:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T18:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T19:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T19:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T19:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T19:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T20:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T20:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T20:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T20:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T22:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T22:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T23:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T23:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T23:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-22T23:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T00:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T00:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T00:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T00:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T01:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T01:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T01:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T01:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T02:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T02:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T02:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T02:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T03:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T03:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T03:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T03:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T04:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T04:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T04:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T04:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T05:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T05:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T05:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T05:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T06:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T06:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T06:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T06:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T07:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T07:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T07:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T07:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T08:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T08:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T08:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T08:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T09:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T09:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T09:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T09:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T10:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T10:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T10:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T10:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T11:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T11:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T11:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T11:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T12:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T12:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T12:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T12:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T13:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T13:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T13:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T13:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-10-23T14:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T01:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T01:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T02:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T02:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T02:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T02:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T03:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T03:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T03:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T03:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T04:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T04:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T04:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T04:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T05:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T05:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T05:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T05:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T06:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T06:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T06:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T06:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T07:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T07:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T07:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T07:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T08:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T08:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T08:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T08:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "flow",
+      "at": "2026-11-12T09:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T02:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T02:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T02:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T02:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T03:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T03:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T03:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T03:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T04:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T04:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T04:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T04:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T05:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T05:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T05:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T05:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T06:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T06:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T07:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T07:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T07:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T07:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T08:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T08:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T08:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T08:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T09:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T09:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T09:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T09:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T10:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T10:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T10:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T10:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T11:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T11:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T11:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T11:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T12:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T12:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T12:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T12:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T13:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T13:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T13:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T13:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T14:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T14:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T14:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T14:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T15:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T15:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T15:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T15:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T16:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T16:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T16:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T16:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T17:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T17:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T17:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T17:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T18:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T18:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T18:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T18:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T19:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T19:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T19:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T19:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T20:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T20:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T20:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T20:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T22:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T22:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T23:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T23:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T23:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-22T23:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T00:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T00:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T00:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T00:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T01:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T01:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T01:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T01:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T02:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T02:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T02:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T02:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T03:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T03:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T03:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T03:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T04:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T04:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T04:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T04:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T05:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T05:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T05:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T05:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T06:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T06:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T06:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T06:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T07:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T07:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T07:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T07:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T08:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T08:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T08:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T08:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T09:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T09:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T09:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T09:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T10:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T10:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T10:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T10:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T11:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T11:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T11:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T11:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T12:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T12:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T12:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T12:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T13:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T13:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T13:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T13:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-10-23T14:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T01:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T01:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T02:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T02:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T02:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T02:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T03:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T03:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T03:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T03:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T04:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T04:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T04:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T04:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T05:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T05:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T05:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T05:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T06:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T06:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T06:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T06:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T07:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T07:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T07:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T07:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T08:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T08:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T08:30:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T08:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-12T09:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-19T07:15:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "incidents",
+      "at": "2026-11-20T22:45:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T02:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T03:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T04:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T05:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T06:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T07:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T08:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T09:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T10:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T11:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T12:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T13:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T14:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T15:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T16:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T17:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T18:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T19:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T20:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-22T23:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T00:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T01:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T02:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T03:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T04:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T05:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T06:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T07:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T08:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T09:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T10:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T11:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T12:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T13:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-10-23T14:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-11-12T02:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-11-12T03:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-11-12T04:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-11-12T05:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-11-12T06:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-11-12T07:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-11-12T08:00:00+08:00"
+    },
+    {
+      "period": "collection",
+      "kind": "weather",
+      "at": "2026-11-12T09:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T02:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T02:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T02:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T02:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T03:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T03:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T03:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T03:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T04:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T04:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T04:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T04:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T05:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T05:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T05:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T05:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T06:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T06:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T07:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T07:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T07:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T07:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T08:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T08:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T08:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T08:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T09:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T09:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T09:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T09:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T10:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T10:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T10:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T10:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T11:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T11:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T11:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T11:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T12:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T12:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T12:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T12:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T13:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T13:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T13:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T13:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T14:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T14:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T14:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T14:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T15:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T15:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T15:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T15:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T16:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T16:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T16:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T16:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T17:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T17:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T17:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T17:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T18:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T18:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T18:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T18:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T19:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T19:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T19:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T19:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T20:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T20:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T20:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T20:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T22:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T22:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T23:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T23:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T23:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-22T23:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T00:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T00:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T00:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T00:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T01:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T01:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T01:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T01:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T02:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T02:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T02:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T02:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T03:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T03:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T03:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T03:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T04:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T04:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T04:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T04:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T05:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T05:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T05:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T05:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T06:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T06:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T06:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T06:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T07:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T07:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T07:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T07:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T08:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T08:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T08:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T08:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T09:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T09:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T09:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T09:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T10:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T10:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T10:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T10:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T11:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T11:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T11:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T11:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T12:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T12:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T12:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T12:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T13:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T13:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T13:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T13:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "flow",
+      "at": "2026-10-23T14:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T02:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T02:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T02:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T02:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T03:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T03:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T03:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T03:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T04:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T04:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T04:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T04:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T05:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T05:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T05:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T05:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T06:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T06:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T07:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T07:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T07:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T07:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T08:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T08:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T08:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T08:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T09:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T09:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T09:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T09:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T10:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T10:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T10:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T10:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T11:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T11:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T11:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T11:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T12:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T12:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T12:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T12:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T13:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T13:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T13:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T13:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T14:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T14:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T14:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T14:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T15:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T15:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T15:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T15:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T16:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T16:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T16:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T16:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T17:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T17:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T17:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T17:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T18:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T18:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T18:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T18:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T19:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T19:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T19:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T19:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T20:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T20:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T20:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T20:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T22:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T22:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T23:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T23:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T23:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-22T23:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T00:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T00:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T00:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T00:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T01:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T01:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T01:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T01:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T02:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T02:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T02:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T02:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T03:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T03:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T03:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T03:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T04:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T04:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T04:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T04:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T05:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T05:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T05:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T05:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T06:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T06:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T06:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T06:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T07:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T07:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T07:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T07:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T08:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T08:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T08:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T08:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T09:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T09:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T09:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T09:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T10:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T10:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T10:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T10:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T11:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T11:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T11:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T11:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T12:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T12:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T12:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T12:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T13:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T13:15:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T13:30:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T13:45:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "incidents",
+      "at": "2026-10-23T14:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T02:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T03:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T04:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T05:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T06:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T07:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T08:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T09:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T10:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T11:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T12:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T13:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T14:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T15:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T16:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T17:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T18:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T19:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T20:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-22T23:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T00:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T01:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T02:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T03:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T04:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T05:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T06:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T07:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T08:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T09:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T10:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T11:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T12:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T13:00:00+08:00"
+    },
+    {
+      "period": "development",
+      "kind": "weather",
+      "at": "2026-10-23T14:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T01:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T01:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T02:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T02:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T02:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T02:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T03:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T03:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T03:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T03:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T04:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T04:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T04:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T04:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T05:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T05:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T05:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T05:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T06:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T06:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T06:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T06:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T07:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T07:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T07:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T07:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T08:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T08:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T08:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T08:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "flow",
+      "at": "2026-11-12T09:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T01:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T01:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T02:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T02:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T02:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T02:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T03:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T03:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T03:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T03:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T04:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T04:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T04:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T04:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T05:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T05:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T05:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T05:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T06:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T06:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T06:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T06:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T07:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T07:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T07:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T07:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T08:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T08:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T08:30:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T08:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-12T09:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-19T07:15:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "incidents",
+      "at": "2026-11-20T22:45:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "weather",
+      "at": "2026-11-12T02:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "weather",
+      "at": "2026-11-12T03:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "weather",
+      "at": "2026-11-12T04:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "weather",
+      "at": "2026-11-12T05:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "weather",
+      "at": "2026-11-12T06:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "weather",
+      "at": "2026-11-12T07:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "weather",
+      "at": "2026-11-12T08:00:00+08:00"
+    },
+    {
+      "period": "test",
+      "kind": "weather",
+      "at": "2026-11-12T09:00:00+08:00"
+    }
+  ],
+  "corrupt_files": [],
+  "frozen_input_checks": [
+    {
+      "request": "r000",
+      "scenario": "static",
+      "requested": "2026-11-16T23:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T23:15:00+08:00",
+      "weather": "2026-11-16T23:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r000",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-16T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T06:45:00+08:00",
+      "weather": "2026-11-16T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r000",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-16T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T17:45:00+08:00",
+      "weather": "2026-11-16T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r000",
+      "scenario": "live_replay",
+      "requested": "2026-11-16T23:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T23:15:00+08:00",
+      "weather": "2026-11-16T23:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r000",
+      "scenario": "road_closure",
+      "requested": "2026-11-16T23:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T23:15:00+08:00",
+      "weather": "2026-11-16T23:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r001",
+      "scenario": "static",
+      "requested": "2026-11-18T01:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T01:30:00+08:00",
+      "weather": "2026-11-18T01:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r001",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-18T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T06:45:00+08:00",
+      "weather": "2026-11-18T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r001",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-18T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T17:45:00+08:00",
+      "weather": "2026-11-18T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r001",
+      "scenario": "live_replay",
+      "requested": "2026-11-18T01:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T01:30:00+08:00",
+      "weather": "2026-11-18T01:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r001",
+      "scenario": "road_closure",
+      "requested": "2026-11-18T01:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T01:30:00+08:00",
+      "weather": "2026-11-18T01:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r002",
+      "scenario": "static",
+      "requested": "2026-11-17T06:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T06:30:00+08:00",
+      "weather": "2026-11-17T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r002",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-17T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T06:45:00+08:00",
+      "weather": "2026-11-17T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r002",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-17T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T17:45:00+08:00",
+      "weather": "2026-11-17T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r002",
+      "scenario": "live_replay",
+      "requested": "2026-11-17T06:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T06:30:00+08:00",
+      "weather": "2026-11-17T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r002",
+      "scenario": "road_closure",
+      "requested": "2026-11-17T06:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T06:30:00+08:00",
+      "weather": "2026-11-17T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r003",
+      "scenario": "static",
+      "requested": "2026-11-18T16:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T16:45:00+08:00",
+      "weather": "2026-11-18T16:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r003",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-18T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T06:45:00+08:00",
+      "weather": "2026-11-18T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r003",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-18T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T17:45:00+08:00",
+      "weather": "2026-11-18T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r003",
+      "scenario": "live_replay",
+      "requested": "2026-11-18T16:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T16:45:00+08:00",
+      "weather": "2026-11-18T16:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r003",
+      "scenario": "road_closure",
+      "requested": "2026-11-18T16:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T16:45:00+08:00",
+      "weather": "2026-11-18T16:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r004",
+      "scenario": "static",
+      "requested": "2026-11-12T14:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-12T14:30:00+08:00",
+      "weather": "2026-11-12T14:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r004",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-12T06:45:00+08:00",
+      "status": "unavailable",
+      "error": "No live capture within 0:15:00 before 2026-11-12 06:45"
+    },
+    {
+      "request": "r004",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-12T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-12T17:45:00+08:00",
+      "weather": "2026-11-12T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r004",
+      "scenario": "live_replay",
+      "requested": "2026-11-12T14:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-12T14:30:00+08:00",
+      "weather": "2026-11-12T14:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r004",
+      "scenario": "road_closure",
+      "requested": "2026-11-12T14:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-12T14:30:00+08:00",
+      "weather": "2026-11-12T14:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r005",
+      "scenario": "static",
+      "requested": "2026-11-14T03:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T03:00:00+08:00",
+      "weather": "2026-11-14T03:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r005",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-14T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T08:45:00+08:00",
+      "weather": "2026-11-14T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r005",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-14T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T13:45:00+08:00",
+      "weather": "2026-11-14T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r005",
+      "scenario": "live_replay",
+      "requested": "2026-11-14T03:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T03:00:00+08:00",
+      "weather": "2026-11-14T03:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r005",
+      "scenario": "road_closure",
+      "requested": "2026-11-14T03:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T03:00:00+08:00",
+      "weather": "2026-11-14T03:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r006",
+      "scenario": "static",
+      "requested": "2026-11-16T21:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T21:00:00+08:00",
+      "weather": "2026-11-16T21:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r006",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-16T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T06:45:00+08:00",
+      "weather": "2026-11-16T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r006",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-16T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T17:45:00+08:00",
+      "weather": "2026-11-16T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r006",
+      "scenario": "live_replay",
+      "requested": "2026-11-16T21:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T21:00:00+08:00",
+      "weather": "2026-11-16T21:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r006",
+      "scenario": "road_closure",
+      "requested": "2026-11-16T21:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T21:00:00+08:00",
+      "weather": "2026-11-16T21:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r007",
+      "scenario": "static",
+      "requested": "2026-11-16T20:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T20:30:00+08:00",
+      "weather": "2026-11-16T20:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r007",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-16T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T06:45:00+08:00",
+      "weather": "2026-11-16T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r007",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-16T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T17:45:00+08:00",
+      "weather": "2026-11-16T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r007",
+      "scenario": "live_replay",
+      "requested": "2026-11-16T20:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T20:30:00+08:00",
+      "weather": "2026-11-16T20:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r007",
+      "scenario": "road_closure",
+      "requested": "2026-11-16T20:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T20:30:00+08:00",
+      "weather": "2026-11-16T20:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r008",
+      "scenario": "static",
+      "requested": "2026-11-14T03:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T03:45:00+08:00",
+      "weather": "2026-11-14T03:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r008",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-14T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T08:45:00+08:00",
+      "weather": "2026-11-14T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r008",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-14T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T13:45:00+08:00",
+      "weather": "2026-11-14T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r008",
+      "scenario": "live_replay",
+      "requested": "2026-11-14T03:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T03:45:00+08:00",
+      "weather": "2026-11-14T03:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r008",
+      "scenario": "road_closure",
+      "requested": "2026-11-14T03:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T03:45:00+08:00",
+      "weather": "2026-11-14T03:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r009",
+      "scenario": "static",
+      "requested": "2026-11-11T00:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T00:00:00+08:00",
+      "weather": "2026-11-11T00:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r009",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-11T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T06:45:00+08:00",
+      "weather": "2026-11-11T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r009",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-11T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T17:45:00+08:00",
+      "weather": "2026-11-11T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r009",
+      "scenario": "live_replay",
+      "requested": "2026-11-11T00:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T00:00:00+08:00",
+      "weather": "2026-11-11T00:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r009",
+      "scenario": "road_closure",
+      "requested": "2026-11-11T00:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T00:00:00+08:00",
+      "weather": "2026-11-11T00:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r010",
+      "scenario": "static",
+      "requested": "2026-11-18T11:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T11:30:00+08:00",
+      "weather": "2026-11-18T11:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r010",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-18T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T06:45:00+08:00",
+      "weather": "2026-11-18T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r010",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-18T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T17:45:00+08:00",
+      "weather": "2026-11-18T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r010",
+      "scenario": "live_replay",
+      "requested": "2026-11-18T11:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T11:30:00+08:00",
+      "weather": "2026-11-18T11:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r010",
+      "scenario": "road_closure",
+      "requested": "2026-11-18T11:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T11:30:00+08:00",
+      "weather": "2026-11-18T11:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r011",
+      "scenario": "static",
+      "requested": "2026-11-14T06:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T06:30:00+08:00",
+      "weather": "2026-11-14T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r011",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-14T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T08:45:00+08:00",
+      "weather": "2026-11-14T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r011",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-14T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T13:45:00+08:00",
+      "weather": "2026-11-14T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r011",
+      "scenario": "live_replay",
+      "requested": "2026-11-14T06:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T06:30:00+08:00",
+      "weather": "2026-11-14T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r011",
+      "scenario": "road_closure",
+      "requested": "2026-11-14T06:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T06:30:00+08:00",
+      "weather": "2026-11-14T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r012",
+      "scenario": "static",
+      "requested": "2026-11-21T17:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T17:00:00+08:00",
+      "weather": "2026-11-21T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r012",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-21T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T08:45:00+08:00",
+      "weather": "2026-11-21T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r012",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-21T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T13:45:00+08:00",
+      "weather": "2026-11-21T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r012",
+      "scenario": "live_replay",
+      "requested": "2026-11-21T17:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T17:00:00+08:00",
+      "weather": "2026-11-21T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r012",
+      "scenario": "road_closure",
+      "requested": "2026-11-21T17:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T17:00:00+08:00",
+      "weather": "2026-11-21T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r013",
+      "scenario": "static",
+      "requested": "2026-11-19T04:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T04:15:00+08:00",
+      "weather": "2026-11-19T04:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r013",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-19T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T06:45:00+08:00",
+      "weather": "2026-11-19T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r013",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-19T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T17:45:00+08:00",
+      "weather": "2026-11-19T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r013",
+      "scenario": "live_replay",
+      "requested": "2026-11-19T04:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T04:15:00+08:00",
+      "weather": "2026-11-19T04:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r013",
+      "scenario": "road_closure",
+      "requested": "2026-11-19T04:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T04:15:00+08:00",
+      "weather": "2026-11-19T04:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r014",
+      "scenario": "static",
+      "requested": "2026-11-18T07:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T07:45:00+08:00",
+      "weather": "2026-11-18T07:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r014",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-18T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T06:45:00+08:00",
+      "weather": "2026-11-18T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r014",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-18T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T17:45:00+08:00",
+      "weather": "2026-11-18T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r014",
+      "scenario": "live_replay",
+      "requested": "2026-11-18T07:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T07:45:00+08:00",
+      "weather": "2026-11-18T07:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r014",
+      "scenario": "road_closure",
+      "requested": "2026-11-18T07:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-18T07:45:00+08:00",
+      "weather": "2026-11-18T07:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r015",
+      "scenario": "static",
+      "requested": "2026-11-21T23:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T23:00:00+08:00",
+      "weather": "2026-11-21T23:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r015",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-21T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T08:45:00+08:00",
+      "weather": "2026-11-21T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r015",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-21T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T13:45:00+08:00",
+      "weather": "2026-11-21T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r015",
+      "scenario": "live_replay",
+      "requested": "2026-11-21T23:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T23:00:00+08:00",
+      "weather": "2026-11-21T23:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r015",
+      "scenario": "road_closure",
+      "requested": "2026-11-21T23:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T23:00:00+08:00",
+      "weather": "2026-11-21T23:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r016",
+      "scenario": "static",
+      "requested": "2026-11-16T06:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T06:00:00+08:00",
+      "weather": "2026-11-16T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r016",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-16T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T06:45:00+08:00",
+      "weather": "2026-11-16T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r016",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-16T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T17:45:00+08:00",
+      "weather": "2026-11-16T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r016",
+      "scenario": "live_replay",
+      "requested": "2026-11-16T06:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T06:00:00+08:00",
+      "weather": "2026-11-16T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r016",
+      "scenario": "road_closure",
+      "requested": "2026-11-16T06:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T06:00:00+08:00",
+      "weather": "2026-11-16T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r017",
+      "scenario": "static",
+      "requested": "2026-11-17T13:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T13:00:00+08:00",
+      "weather": "2026-11-17T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r017",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-17T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T06:45:00+08:00",
+      "weather": "2026-11-17T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r017",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-17T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T17:45:00+08:00",
+      "weather": "2026-11-17T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r017",
+      "scenario": "live_replay",
+      "requested": "2026-11-17T13:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T13:00:00+08:00",
+      "weather": "2026-11-17T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r017",
+      "scenario": "road_closure",
+      "requested": "2026-11-17T13:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-17T13:00:00+08:00",
+      "weather": "2026-11-17T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r018",
+      "scenario": "static",
+      "requested": "2026-11-11T12:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T12:30:00+08:00",
+      "weather": "2026-11-11T12:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r018",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-11T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T06:45:00+08:00",
+      "weather": "2026-11-11T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r018",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-11T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T17:45:00+08:00",
+      "weather": "2026-11-11T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r018",
+      "scenario": "live_replay",
+      "requested": "2026-11-11T12:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T12:30:00+08:00",
+      "weather": "2026-11-11T12:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r018",
+      "scenario": "road_closure",
+      "requested": "2026-11-11T12:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T12:30:00+08:00",
+      "weather": "2026-11-11T12:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r019",
+      "scenario": "static",
+      "requested": "2026-11-21T18:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T18:30:00+08:00",
+      "weather": "2026-11-21T18:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r019",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-21T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T08:45:00+08:00",
+      "weather": "2026-11-21T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r019",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-21T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T13:45:00+08:00",
+      "weather": "2026-11-21T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r019",
+      "scenario": "live_replay",
+      "requested": "2026-11-21T18:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T18:30:00+08:00",
+      "weather": "2026-11-21T18:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r019",
+      "scenario": "road_closure",
+      "requested": "2026-11-21T18:30:00+08:00",
+      "status": "available",
+      "capture": "2026-11-21T18:30:00+08:00",
+      "weather": "2026-11-21T18:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r020",
+      "scenario": "static",
+      "requested": "2026-11-19T16:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T16:45:00+08:00",
+      "weather": "2026-11-19T16:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r020",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-19T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T06:45:00+08:00",
+      "weather": "2026-11-19T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r020",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-19T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T17:45:00+08:00",
+      "weather": "2026-11-19T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r020",
+      "scenario": "live_replay",
+      "requested": "2026-11-19T16:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T16:45:00+08:00",
+      "weather": "2026-11-19T16:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r020",
+      "scenario": "road_closure",
+      "requested": "2026-11-19T16:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-19T16:45:00+08:00",
+      "weather": "2026-11-19T16:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r021",
+      "scenario": "static",
+      "requested": "2026-11-11T16:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T16:45:00+08:00",
+      "weather": "2026-11-11T16:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r021",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-11T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T06:45:00+08:00",
+      "weather": "2026-11-11T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r021",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-11T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T17:45:00+08:00",
+      "weather": "2026-11-11T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r021",
+      "scenario": "live_replay",
+      "requested": "2026-11-11T16:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T16:45:00+08:00",
+      "weather": "2026-11-11T16:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r021",
+      "scenario": "road_closure",
+      "requested": "2026-11-11T16:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-11T16:45:00+08:00",
+      "weather": "2026-11-11T16:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r022",
+      "scenario": "static",
+      "requested": "2026-11-15T09:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T09:15:00+08:00",
+      "weather": "2026-11-15T09:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r022",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-15T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T08:45:00+08:00",
+      "weather": "2026-11-15T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r022",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-15T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T13:45:00+08:00",
+      "weather": "2026-11-15T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r022",
+      "scenario": "live_replay",
+      "requested": "2026-11-15T09:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T09:15:00+08:00",
+      "weather": "2026-11-15T09:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r022",
+      "scenario": "road_closure",
+      "requested": "2026-11-15T09:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T09:15:00+08:00",
+      "weather": "2026-11-15T09:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r023",
+      "scenario": "static",
+      "requested": "2026-11-15T09:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T09:45:00+08:00",
+      "weather": "2026-11-15T09:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r023",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-15T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T08:45:00+08:00",
+      "weather": "2026-11-15T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r023",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-15T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T13:45:00+08:00",
+      "weather": "2026-11-15T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r023",
+      "scenario": "live_replay",
+      "requested": "2026-11-15T09:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T09:45:00+08:00",
+      "weather": "2026-11-15T09:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r023",
+      "scenario": "road_closure",
+      "requested": "2026-11-15T09:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T09:45:00+08:00",
+      "weather": "2026-11-15T09:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r024",
+      "scenario": "static",
+      "requested": "2026-11-15T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T08:45:00+08:00",
+      "weather": "2026-11-15T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r024",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-15T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T08:45:00+08:00",
+      "weather": "2026-11-15T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r024",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-15T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T13:45:00+08:00",
+      "weather": "2026-11-15T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r024",
+      "scenario": "live_replay",
+      "requested": "2026-11-15T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T08:45:00+08:00",
+      "weather": "2026-11-15T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r024",
+      "scenario": "road_closure",
+      "requested": "2026-11-15T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T08:45:00+08:00",
+      "weather": "2026-11-15T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r025",
+      "scenario": "static",
+      "requested": "2026-11-15T13:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T13:15:00+08:00",
+      "weather": "2026-11-15T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r025",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-15T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T08:45:00+08:00",
+      "weather": "2026-11-15T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r025",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-15T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T13:45:00+08:00",
+      "weather": "2026-11-15T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r025",
+      "scenario": "live_replay",
+      "requested": "2026-11-15T13:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T13:15:00+08:00",
+      "weather": "2026-11-15T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r025",
+      "scenario": "road_closure",
+      "requested": "2026-11-15T13:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-15T13:15:00+08:00",
+      "weather": "2026-11-15T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r026",
+      "scenario": "static",
+      "requested": "2026-11-14T01:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T01:15:00+08:00",
+      "weather": "2026-11-14T01:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r026",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-14T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T08:45:00+08:00",
+      "weather": "2026-11-14T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r026",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-14T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T13:45:00+08:00",
+      "weather": "2026-11-14T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r026",
+      "scenario": "live_replay",
+      "requested": "2026-11-14T01:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T01:15:00+08:00",
+      "weather": "2026-11-14T01:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r026",
+      "scenario": "road_closure",
+      "requested": "2026-11-14T01:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T01:15:00+08:00",
+      "weather": "2026-11-14T01:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r027",
+      "scenario": "static",
+      "requested": "2026-11-20T11:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-20T11:00:00+08:00",
+      "weather": "2026-11-20T11:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r027",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-20T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-20T06:45:00+08:00",
+      "weather": "2026-11-20T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r027",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-20T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-20T17:45:00+08:00",
+      "weather": "2026-11-20T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r027",
+      "scenario": "live_replay",
+      "requested": "2026-11-20T11:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-20T11:00:00+08:00",
+      "weather": "2026-11-20T11:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r027",
+      "scenario": "road_closure",
+      "requested": "2026-11-20T11:00:00+08:00",
+      "status": "available",
+      "capture": "2026-11-20T11:00:00+08:00",
+      "weather": "2026-11-20T11:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r028",
+      "scenario": "static",
+      "requested": "2026-11-14T05:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T05:15:00+08:00",
+      "weather": "2026-11-14T05:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r028",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-14T08:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T08:45:00+08:00",
+      "weather": "2026-11-14T08:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r028",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-14T13:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T13:45:00+08:00",
+      "weather": "2026-11-14T13:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r028",
+      "scenario": "live_replay",
+      "requested": "2026-11-14T05:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T05:15:00+08:00",
+      "weather": "2026-11-14T05:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r028",
+      "scenario": "road_closure",
+      "requested": "2026-11-14T05:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-14T05:15:00+08:00",
+      "weather": "2026-11-14T05:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r029",
+      "scenario": "static",
+      "requested": "2026-11-16T12:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T12:15:00+08:00",
+      "weather": "2026-11-16T12:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r029",
+      "scenario": "first_peak_onset",
+      "requested": "2026-11-16T06:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T06:45:00+08:00",
+      "weather": "2026-11-16T06:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r029",
+      "scenario": "second_peak_onset",
+      "requested": "2026-11-16T17:45:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T17:45:00+08:00",
+      "weather": "2026-11-16T17:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r029",
+      "scenario": "live_replay",
+      "requested": "2026-11-16T12:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T12:15:00+08:00",
+      "weather": "2026-11-16T12:00:00+08:00",
+      "cities": 5
+    },
+    {
+      "request": "r029",
+      "scenario": "road_closure",
+      "requested": "2026-11-16T12:15:00+08:00",
+      "status": "available",
+      "capture": "2026-11-16T12:15:00+08:00",
+      "weather": "2026-11-16T12:00:00+08:00",
+      "cities": 5
+    }
+  ],
+  "integrity": {
+    "manifest_calibration_matches": true,
+    "release_artifact_hashes": {
+      "live_calibration.json": true,
+      "live_network.json": true
+    },
+    "search_defaults": {
+      "n_ants": 20,
+      "max_iterations": 60,
+      "alpha": 1,
+      "beta": 1,
+      "rho": 0.3,
+      "xi": 0.3,
+      "q0": 0.0,
+      "deposit": 1,
+      "epsilon": 1e-09,
+      "pheromone_floor": 1e-12,
+      "patience": 20,
+      "abs_tol": 0,
+      "rel_tol": 0,
+      "wall_time_ms": 15000,
+      "deadline_check_steps": 256,
+      "max_steps": 10000,
+      "seed": 0
+    },
+    "tuning_selection": {
+      "generated_at": "2026-11-10T23:45:03+00:00",
+      "mode": "live",
+      "calibration_id": "f948d5a348ddbd4a2374a1d9a6cc7fe5d6ae4b57dc13c00e212f38a146bf8030",
+      "tuning_period": [
+        "2026-11-09",
+        "2026-11-10"
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "chosen": {
+        "q0": 0.0,
+        "beta": 1.0,
+        "wall_time_ms": 15000
+      }
+    }
+  },
+  "logged_errors": [
+    {
+      "captured_at_manila": "2026-11-19T07:15:00+08:00",
+      "captured_at_utc": "2026-11-18T23:15:00+00:00",
+      "kind": "incidents",
+      "status": "error",
+      "items": "",
+      "bytes": "",
+      "file": "",
+      "error": "LiveSourceError: HERE incidents connection failed (ReadTimeout)"
+    },
+    {
+      "captured_at_manila": "2026-11-20T22:45:00+08:00",
+      "captured_at_utc": "2026-11-20T14:45:00+00:00",
+      "kind": "incidents",
+      "status": "error",
+      "items": "",
+      "bytes": "",
+      "file": "",
+      "error": "LiveSourceError: HERE incidents request failed: HTTP 503"
+    }
+  ],
+  "note": "Availability checks validate capture files and weather lookup; evaluation validates road matching and full-trip usability. Missing scheduled weather can be retried later in its hour."
+}

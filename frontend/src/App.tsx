@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { RouteError, explainRoute, loadLiveStatus, loadNetwork, loadStudyStatus, loadWeather, planTrip, snapNode, snapRoad } from './api/routeService';
-import type { DataMode, HistoricalStudyStatus as StudyStatus, LiveStatus, NetworkInfo, RoadSelection, StudyNode, TripEvent, TripResult, WeatherSnapshot } from './api/routeService';
+import { RouteError, explainRoute, loadLiveStatus, loadNetwork, planTrip, snapNode } from './api/routeService';
+import type { DataMode, LiveStatus, NetworkInfo, RoadSelection, StudyNode, TripResult } from './api/routeService';
 import RouteMap, { BASELINE_COLOR, ROUTE_COLOR } from './features/map/RouteMap';
 import PlaceInput from './features/trip/PlaceInput';
 import CostBreakdown from './features/trip/CostBreakdown';
@@ -9,11 +9,14 @@ import DatasetExplorer from './features/study/DatasetExplorer';
 import StatisticalComparison from './features/study/StatisticalComparison';
 import type { DatasetMap, RouteExplanation } from './api/routeService';
 import RouteExplanationPanel, { COSTLIER_COLOR, MISSED_COLOR } from './features/map/RouteExplanation';
+import useDrive from './features/navigation/useDrive';
+import NavigationPanel from './features/navigation/NavigationPanel';
 
 const features = ['Distance', 'Traffic Congestion', 'Travel Time', 'Number of Intersections', 'Traffic Signal', 'Road Type', 'Time of Day', 'Weather', 'Flood Risk', 'Road Capacity'];
 const cities = ['San Juan', 'Manila', 'Mandaluyong', 'Makati', 'Pasig'];
 const emptyGeometry: [number, number][] = [];
 const emptyBoundaries = {};
+const emptyClosures: RoadSelection[] = [];
 const seconds = (milliseconds: number) => `${(milliseconds / 1000).toFixed(2)} s`;
 // Each search outcome in its own words; a time-limited search that found a route is a result, not an error.
 const failureText = (reason: Error) => {
@@ -37,16 +40,12 @@ const pairedDifference = (proposed: number | null, baseline: number | null, show
 };
 const convergenceText = ({ iterations_to_convergence: n, stop_reason: stop, mean_iterations_to_convergence: mean, searches_not_converged: missed }: TripResult['evaluation']['convergence']) =>
   `${n === null ? `Not converged: ${STOP_REASONS[stop] ?? stop}` : `Converged at ${n} iteration${n === 1 ? '' : 's'}`}${mean === null ? '' : ` (all searches: ${mean.toFixed(1)})`}${missed ? ` · ${missed} search${missed === 1 ? '' : 'es'} not converged` : ''}`;
-const pad = (value: number) => String(value).padStart(2, '0');
 /** "2026-10-22T08:15:00+08:00" -> "Thu, Oct 22 · 08:15" (the capture's own Asia/Manila clock). */
 const captureLabel = (iso: string) => {
   const day = new Date(`${iso.slice(0, 10)}T00:00:00`);
   return `${day.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} · ${iso.slice(11, 16)}`;
 };
-const MAX_STOPS = 5;
 const closeIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
-const swapIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M8 4L4.5 7.5M8 4l3.5 3.5M16 20V5M16 20l-3.5-3.5M16 20l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /** The named road the trip spends the most segments on, for the route card title. */
 const mainRoad = (trip: TripResult) => {
   const counts = new Map<string, number>();
@@ -75,194 +74,106 @@ function CostHistory({ values, caption, color, marker }: { values: (number | nul
 }
 
 export default function App() {
-  const [studyStatus, setStudyStatus] = useState<StudyStatus | null>(null);
-  // Live mode: every route is scored on the latest saved HERE traffic, incident and weather capture.
+  const drive = useDrive();
+  const dataMode: DataMode = 'live';
+  const live = true;
   const [liveStatus, setLiveStatus] = useState<LiveStatus | null>(null);
-  // The planner uses HERE captures; historical simulation is not a planner option.
-  const [dataMode, setDataMode] = useState<DataMode>('live');
   const liveReady = !!liveStatus?.ready;
-  const historicalReady = !!studyStatus?.ready;
-  const live = dataMode === 'live';
-  const liveAt = live ? liveStatus?.latest_capture ?? null : null;
+  const liveAt = liveStatus?.latest_capture ?? null;
   const [network, setNetwork] = useState<NetworkInfo | null>(null);
   const [origin, setOrigin] = useState<StudyNode | null>(null);
   const [originKey, setOriginKey] = useState(0);
-  // Stops are visited in this order. Keys stay with a stop when it is moved, and change to clear it.
-  const [stops, setStops] = useState<{ key: number; node: StudyNode | null }[]>([{ key: 1, node: null }]);
-  const nextStopKey = useRef(2);
-  const chosenStops = stops.flatMap(stop => stop.node ? [stop.node] : []);
-  const [departureDate, setDepartureDate] = useState('2025-06-01');
-  const [hour, setHour] = useState(8);
-  const [weather, setWeather] = useState('clear');
-  const [snapshot, setSnapshot] = useState<WeatherSnapshot | null>(null);
-  const [closures, setClosures] = useState<RoadSelection[]>([]);
-  const [bothDirections, setBothDirections] = useState(true);
-  const [pickMode, setPickMode] = useState<'origin' | 'destination' | 'closure'>('origin');
-  const [departureMinute, setDepartureMinute] = useState(0);
-  const [closureMinute, setClosureMinute] = useState<number | null>(null);
-  const [weatherChange, setWeatherChange] = useState('');
-  const [weatherChangeMinute, setWeatherChangeMinute] = useState(5);
+  const [destination, setDestination] = useState<StudyNode | null>(null);
+  const [destinationKey, setDestinationKey] = useState(0);
+  const chosenStops = destination ? [destination] : [];
+  const [pickMode, setPickMode] = useState<'origin' | 'destination'>('origin');
   const [result, setResult] = useState<TripResult | null>(null);
-  const [error, setError] = useState('');
-  const [weatherError, setWeatherError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [picking, setPicking] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [datasetMap, setDatasetMap] = useState<DatasetMap | null>(null);
-  const conditions = useMemo(() => liveAt
-    ? { departure_date: liveAt.slice(0, 10), time_of_day: Number(liveAt.slice(11, 13)), weather: 'live', live_at: liveAt,
-        closed_road_ids: closures.map(road => road.id) }
-    : { departure_date: departureDate, time_of_day: hour, weather, closed_road_ids: closures.map(road => road.id) },
-  [liveAt, departureDate, hour, weather, closures]);
-  const activeRequest = useRef<AbortController | null>(null);
   const [baseline, setBaseline] = useState<TripResult | null>(null);
-  const [baselineBusy, setBaselineBusy] = useState(false);
+  const [error, setError] = useState('');
   const [baselineError, setBaselineError] = useState('');
-  const [explanation, setExplanation] = useState<RouteExplanation | null>(null);
-  const [explanationNote, setExplanationNote] = useState('');
-  const [focusedStretch, setFocusedStretch] = useState<number | null>(null);
-
-  // Keep the planner on HERE captures even when the live release is unavailable.
+  const [busy, setBusy] = useState(false);
+  const [baselineBusy, setBaselineBusy] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [statusesLoaded, setStatusesLoaded] = useState(false);
+  const [datasetMap, setDatasetMap] = useState<DatasetMap | null>(null);
+  const [explanation, setExplanation] = useState<RouteExplanation | null>(null);
+  const explanationNote = '';
+  const [focusedStretch, setFocusedStretch] = useState<number | null>(null);
+  const activeRequest = useRef<AbortController | null>(null);
+  // Weather and provider-reported closures are resolved by the captured conditions.
+  const conditions = useMemo(() => ({
+    departure_date: liveAt?.slice(0, 10) ?? '', time_of_day: Number(liveAt?.slice(11, 13) ?? 0),
+    weather: 'live', live_at: liveAt, closed_road_ids: [],
+  }), [liveAt]);
+
   useEffect(() => {
     const controller = new AbortController();
-    Promise.all([loadLiveStatus(controller.signal).catch(() => null), loadStudyStatus(controller.signal).catch(() => null)])
-      .then(([liveState, historical]) => {
-        if (controller.signal.aborted) return;
-        setLiveStatus(liveState); setStudyStatus(historical);
-        setDataMode('live');
-        setStatusesLoaded(true);
-      });
+    loadLiveStatus(controller.signal).catch(() => null).then(status => {
+      if (!controller.signal.aborted) { setLiveStatus(status); setStatusesLoaded(true); }
+    });
     return () => { controller.abort(); activeRequest.current?.abort(); };
   }, []);
-
-  // The network (and its source registry) of the chosen tab.
   useEffect(() => {
-    if (!statusesLoaded || !(dataMode === 'live' ? liveReady : historicalReady)) { if (statusesLoaded) setLoading(false); return; }
+    if (!statusesLoaded || !liveReady) { if (statusesLoaded) setLoading(false); return; }
     const controller = new AbortController();
     setLoading(true);
-    loadNetwork(controller.signal, dataMode).then(data => {
-      setNetwork(data);
-      setWeather(dataMode === 'live' ? 'live' : data.weather_conditions.includes('historical') ? 'historical' : data.weather_conditions[0]);
-    }).catch((reason: Error) => {
+    loadNetwork(controller.signal, dataMode).then(setNetwork).catch((reason: Error) => {
       if (reason.name !== 'AbortError') setError(reason.message);
-    }).finally(() => {
-      if (!controller.signal.aborted) setLoading(false);
-    });
+    }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [statusesLoaded, dataMode, liveReady, historicalReady]);
-
-  // The backend saves a HERE capture every 15 minutes; check each minute and move to a newer capture once it is saved.
-  // A route already on screen stays until the next calculation, which uses the newer capture.
+  }, [statusesLoaded, liveReady, dataMode]);
   useEffect(() => {
     if (!liveReady) return;
     const timer = window.setInterval(() => {
       loadLiveStatus().then(status => setLiveStatus(previous =>
         status.ready && (status.latest_capture !== previous?.latest_capture || (!previous?.latest?.segments && !!status.latest?.segments))
           ? status : previous)).catch(() => undefined);
-    }, 60_000);
+    }, 60000);
     return () => window.clearInterval(timer);
   }, [liveReady]);
 
-  useEffect(() => {
-    if (!network || live) return;
-    const controller = new AbortController();
-    setSnapshot(null);
-    loadWeather(departureDate, hour, controller.signal).then(value => { setSnapshot(value); setWeatherError(''); })
-      .catch((reason: Error) => { if (reason.name !== 'AbortError') setWeatherError('Historical provider weather is unavailable for this timestamp.'); });
-    return () => controller.abort();
-  }, [network, live, departureDate, hour]);
-
   const invalidate = () => {
     activeRequest.current?.abort(); activeRequest.current = null;
-    setResult(null); setError(''); setBaseline(null); setBaselineError(''); setBusy(false); setBaselineBusy(false); setExplanation(null); setFocusedStretch(null);
+    setResult(null); setBaseline(null); setError(''); setBaselineError('');
+    setBusy(false); setBaselineBusy(false); setExplanation(null); setFocusedStretch(null);
   };
-  // Both algorithms drive the same trip. The baseline runs after ANTROUTE rather than alongside
-  // it, so the two never compete for the server and computational times stay comparable.
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!origin || chosenStops.length !== stops.length) { setError('Choose the start location and every destination from the search results or map.'); return; }
-    const sequence = [origin, ...chosenStops];
-    if (sequence.some((node, index) => index > 0 && node.id === sequence[index - 1].id)) { setError('Each destination must differ from the location before it.'); return; }
-    const destinationIds = chosenStops.map(node => node.id);
+    if (!origin || !destination) { setError('Choose the start location and destination from the search results or map.'); return; }
+    if (!liveAt) { setError('No traffic capture is available for this route.'); return; }
+    if (origin.id === destination.id) { setError('The destination must differ from the start location.'); return; }
     invalidate();
-    const controller = new AbortController();
-    activeRequest.current = controller;
-    const closedIds = closures.map(road => road.id);
-    const tripConditions = { ...conditions, closed_road_ids: closureMinute === null ? closedIds : [] };
-    const events: TripEvent[] = [];
-    if (closureMinute !== null && closedIds.length) events.push({ at_minute: closureMinute, close_road_ids: closedIds });
-    if (weatherChange && !live) events.push({ at_minute: weatherChangeMinute, weather: weatherChange });
+    const controller = new AbortController(); activeRequest.current = controller;
     setBusy(true);
     let recommended: TripResult;
     try {
-      recommended = await planTrip('antroute', origin.id, destinationIds, tripConditions, departureMinute, events, controller.signal);
-      setResult(recommended);  // Shown while the baseline runs.
+      recommended = await planTrip('antroute', origin.id, [destination.id], conditions, 0, [], controller.signal);
+      setResult(recommended);
     } catch (reason) {
       if (reason instanceof Error && reason.name !== 'AbortError') setError(failureText(reason));
       return;
-    } finally {
-      if (!controller.signal.aborted) setBusy(false);
-    }
+    } finally { if (!controller.signal.aborted) setBusy(false); }
     setBaselineBusy(true);
-    try {
-      setBaseline(await planTrip('cheng', origin.id, destinationIds, tripConditions, departureMinute, events, controller.signal));
-    } catch (reason) {
-      if (reason instanceof Error && reason.name !== 'AbortError') setBaselineError(failureText(reason));
-    } finally {
-      if (!controller.signal.aborted) setBaselineBusy(false);
-    }
-    // Explains the selected departure decision of the first leg on its own snapshot (no new search), after both timed runs.
-    try {
-      setExplanation(await explainRoute(recommended.decision.search_id, controller.signal));
-      setExplanationNote(destinationIds.length > 1 || events.length
-        ? 'This explains the plan made at departure for the first destination; later legs and mid-trip re-routing are not compared.' : '');
-    } catch {
-      setExplanation(null);
-    }
+    try { setBaseline(await planTrip('cheng', origin.id, [destination.id], conditions, 0, [], controller.signal)); }
+    catch (reason) { if (reason instanceof Error && reason.name !== 'AbortError') setBaselineError(failureText(reason)); }
+    finally { if (!controller.signal.aborted) setBaselineBusy(false); }
+    try { setExplanation(await explainRoute(recommended.decision.search_id, controller.signal)); }
+    catch { setExplanation(null); }
   };
-
   const pickPoint = async (latitude: number, longitude: number) => {
     setPicking(true); setError('');
     try {
-      if (pickMode === 'closure') {
-        const road = await snapRoad(latitude, longitude);
-        const selected = bothDirections ? [road, ...(road.opposite_roads ?? [])] : [road];
-        setClosures(previous => [...new Map([...previous, ...selected].map(item => [item.id, item])).values()]);
-      } else {
-        const node = await snapNode(latitude, longitude);
-        // The map stays in the mode the user chose; only the toolbar changes it.
-        if (pickMode === 'origin') setOrigin(node);
-        else setStops(previous => {
-          // A map click fills the first empty destination, or adds one while there is room.
-          const empty = previous.findIndex(stop => !stop.node);
-          if (empty >= 0) return previous.map((stop, index) => index === empty ? { ...stop, node } : stop);
-          return previous.length < MAX_STOPS ? [...previous, { key: nextStopKey.current++, node }] : previous;
-        });
-      }
+      const node = await snapNode(latitude, longitude);
+      if (pickMode === 'origin') setOrigin(node); else setDestination(node);
       invalidate();
     } catch (reason) { if (reason instanceof Error) setError(reason.message); }
     finally { setPicking(false); }
   };
-
-  const updateWeather = async () => {
-    setRefreshing(true); setWeatherError('');
-    try {
-      const observed = await loadWeather(departureDate, hour);
-      setSnapshot(observed); invalidate();
-    } catch (reason) { if (reason instanceof Error) setWeatherError(reason.message); }
-    finally { setRefreshing(false); }
-  };
-
-  const disabled = busy || picking || refreshing || !network;
-  const day = new Date(`${departureDate}T00:00:00`);
-  const departureLabel = Number.isNaN(day.getTime()) ? 'Choose a date' : `${day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} (${[0, 6].includes(day.getDay()) ? 'weekend' : 'weekday'} traffic)`;
-  const scenarioWeathers =network?.weather_conditions.filter(value => value !== 'historical' && value !== 'current') ?? [];
+  const disabled = busy || baselineBusy || picking || !network || drive.recording;
   const runs = [result && { name: 'ANTROUTE', color: ROUTE_COLOR, trip: result },
     baseline && { name: 'Baseline IACO', color: BASELINE_COLOR, trip: baseline }]
     .filter((run): run is { name: string; color: string; trip: TripResult } => !!run);
-  const cityWeather = snapshot?.cities[origin?.city ?? 'Manila'];
 
   return <>
     <header className="topbar">
@@ -282,86 +193,40 @@ export default function App() {
                 <PlaceInput key={`origin-${originKey}`} label="Start location" marker="origin" placeholder="Enter start location" value={origin}
                   onSelect={node => { setOrigin(node); invalidate(); }}
                   actions={<button type="button" className="icon-button" aria-label="Clear start location" onClick={() => { setOrigin(null); setOriginKey(key => key + 1); invalidate(); }}>{closeIcon}</button>} />
-                <p className="field-label" aria-hidden="true">{stops.length > 1 ? 'Destinations' : 'Destination'}</p>
-                {stops.map((stop, index) => <PlaceInput key={stop.key} label={`Destination ${index + 1}`} marker={index + 1} placeholder="Enter destination" value={stop.node}
-                  onSelect={node => { setStops(previous => previous.map(item => item.key === stop.key ? { ...item, node } : item)); invalidate(); }}
-                  actions={<>
-                    <button type="button" className="icon-button" disabled={stops.length < 2} aria-label={`Move destination ${index + 1} ${index === stops.length - 1 ? 'up' : 'down'}`} title="Change order"
-                      onClick={() => { setStops(previous => { const next = [...previous]; const other = index === previous.length - 1 ? index - 1 : index + 1; [next[index], next[other]] = [next[other], next[index]]; return next; }); invalidate(); }}>{swapIcon}</button>
-                    <button type="button" className="icon-button" aria-label={`Remove destination ${index + 1}`}
-                      onClick={() => { setStops(previous => previous.length > 1 ? previous.filter(item => item.key !== stop.key) : [{ key: nextStopKey.current++, node: null }]); invalidate(); }}>{closeIcon}</button>
-                  </>} />)}
-                {stops.length < MAX_STOPS && <button type="button" className="add-stop" onClick={() => setStops(previous => [...previous, { key: nextStopKey.current++, node: null }])}>
-                  <span aria-hidden="true">+</span>Add Destination</button>}
-              </div>
-              {live && liveStatus && <div className="form-section">
-                <h3>Weather</h3>
-                <p className="hint">Recorded weather{liveStatus.latest?.weather_at ? ` (${liveStatus.latest.weather_at.slice(11, 16)})` : ''}: {Object.entries(liveStatus.latest?.weather ?? {}).map(([city, value]) => `${city} ${value.replaceAll('_', ' ')}`).join(' · ') || 'unavailable'}</p>
-                {weatherError && <p className="error" role="status">{weatherError}</p>}
-              </div>}
-              {!live && <><div className="form-section">
-                <h3>Departure</h3>
-                <div className="field-row">
-                  <label>Date<input aria-label="Study date" type="date" min="2025-06-01" max="2026-05-31" required value={departureDate} onChange={event => { if (event.target.value) { setDepartureDate(event.target.value); invalidate(); } }} /></label>
-                  <label>Time<input aria-label="Departure time" type="time" step={60} required value={`${pad(hour)}:${pad(departureMinute)}`} onChange={event => {
-                    const [hours, minutes] = event.target.value.split(':').map(Number);
-                    if (Number.isInteger(hours) && Number.isInteger(minutes)) { setHour(hours); setDepartureMinute(minutes); invalidate(); }
-                  }} /></label>
-                </div>
-                <p className="hint">{departureLabel} · Asia/Manila. Traffic and weather update as the trip crosses each hour.</p>
-              </div>
-              <div className="form-section">
-                <h3>Weather</h3>
-                <label>At departure<select aria-label="Weather Conditions" required value={weather} onChange={event => { setWeather(event.target.value); invalidate(); }}>{network?.weather_conditions.map(value => <option key={value} value={value} disabled={value === 'current' && (!snapshot || snapshot.stale)}>{value === 'historical' ? 'Historical provider weather' : `${capitalize(value.replaceAll('_', ' '))} scenario`}</option>)}</select></label>
-                <div className="field-row">
-                  <label>Change during trip<select value={weatherChange} onChange={event => { setWeatherChange(event.target.value); invalidate(); }}>
-                    <option value="">No change</option>{scenarioWeathers.map(value => <option key={value} value={value}>To {value.replaceAll('_', ' ')}</option>)}
-                  </select></label>
-                  <label>At minute<input type="number" min={0} max={1440} step={1} required disabled={!weatherChange} value={weatherChangeMinute} onChange={event => { setWeatherChangeMinute(Number(event.target.value)); invalidate(); }} /></label>
-                </div>
-                {cityWeather && <p className="hint">{origin?.city ?? 'Manila'} at {cityWeather.localtime.slice(11)}: {cityWeather.description.join(', ')}, {cityWeather.precip_mm} mm. <button type="button" className="link-button" onClick={updateWeather}>{refreshing ? 'Reloading…' : 'Reload'}</button></p>}
-                {weatherError && <p className="error" role="status">{weatherError}</p>}
-              </div></>}
-              <div className="form-section">
-                <h3>Road closures</h3>
-                <p className="hint">Choose “Close road” above the map, then click a road. {live ? 'Closures reported by HERE are applied automatically; roads you close here are added as scenarios.' : 'Closures are hypothetical scenarios.'}</p>
-                <label className="checkbox"><input type="checkbox" checked={bothDirections} onChange={event => setBothDirections(event.target.checked)} />Close both directions</label>
-                {closures.length > 0 ? <ul className="closure-list">{closures.map(road => <li key={road.id}><span>{road.name}</span><button type="button" aria-label={`Reopen ${road.name}`} onClick={() => { setClosures(previous => previous.filter(item => item.id !== road.id)); invalidate(); }}>Reopen</button></li>)}</ul>
-                  : <p className="hint">No roads closed.</p>}
-                {closures.length > 0 && <div className="field-row">
-                  <label>Takes effect<select value={closureMinute === null ? 'departure' : 'during'} onChange={event => { setClosureMinute(event.target.value === 'departure' ? null : 5); invalidate(); }}>
-                    <option value="departure">At departure</option><option value="during">During the trip</option>
-                  </select></label>
-                  <label>At minute<input type="number" min={0} max={1440} step={1} required disabled={closureMinute === null} value={closureMinute ?? 0} onChange={event => { setClosureMinute(Number(event.target.value)); invalidate(); }} /></label>
-                </div>}
+                <p className="field-label" aria-hidden="true">Destination</p>
+                <PlaceInput key={`destination-${destinationKey}`} label="Destination 1" marker={1} placeholder="Enter destination" value={destination}
+                  onSelect={node => { setDestination(node); invalidate(); }}
+                  actions={<button type="button" className="icon-button" aria-label="Clear destination" onClick={() => { setDestination(null); setDestinationKey(key => key + 1); invalidate(); }}>{closeIcon}</button>} />
               </div>
               <button type="submit">{busy ? 'Running ANTROUTE…' : baselineBusy ? 'Running baseline…' : 'Calculate route'}</button>
             </fieldset>
           </form>
           {error && <p className="error" role="alert">{error}</p>}
+          <NavigationPanel drive={drive} result={result} baseline={baseline} origin={origin} destinations={chosenStops}
+            busy={busy || baselineBusy || picking} />
         </aside>
       <main className="content">
         <div className="page-title"><div><h1>ROUTE PLANNER</h1><p>{cities.join(' · ')}</p></div><span className="badge" title={liveAt ? `Latest capture: ${captureLabel(liveAt)} · Asia/Manila` : undefined}>{live ? `HERE traffic · ${liveStatus?.collector?.enabled ? 'Live collection' : 'Saved capture'}` : 'Five-city study'}</span></div>
         <section className="card map-card" id="route-map">
           <div className="map-head">
             <h2>Route within the study area</h2>
-            <div className="map-toolbar" role="group" aria-label="Map selection mode">{(['origin', 'destination', 'closure'] as const).map(mode => <button type="button" key={mode} disabled={disabled} aria-pressed={pickMode === mode} onClick={() => setPickMode(mode)}>{mode === 'closure' ? 'Close road' : `Set ${mode}`}</button>)}</div>
+            <div className="map-toolbar" role="group" aria-label="Map selection mode">{(['origin', 'destination'] as const).map(mode => <button type="button" key={mode} disabled={disabled} aria-pressed={pickMode === mode} onClick={() => setPickMode(mode)}>{`Set ${mode}`}</button>)}</div>
           </div>
-          <p className="muted" role="status">{picking ? 'Finding the nearest study road…' : `Click the map to ${pickMode === 'closure' ? 'enter a road closure' : `choose the ${pickMode}`}.`}</p>
+          <p className="muted" role="status">{picking ? 'Finding the nearest study road…' : `Click the map to choose the ${pickMode}.`}</p>
           <div className="map">
-            <RouteMap geometry={result?.route.geometry ?? emptyGeometry} baselineGeometry={baseline?.route.geometry ?? emptyGeometry} boundaries={network?.boundaries ?? emptyBoundaries} origin={origin} destinations={chosenStops} closures={closures} datasetMap={datasetMap} explanation={explanation} focusedStretch={focusedStretch} onFocusStretch={setFocusedStretch} onPick={pickPoint} disabled={disabled} />
+            <RouteMap geometry={result?.route.geometry ?? emptyGeometry} baselineGeometry={baseline?.route.geometry ?? emptyGeometry} boundaries={network?.boundaries ?? emptyBoundaries} origin={origin} destinations={chosenStops} closures={emptyClosures} datasetMap={datasetMap} explanation={explanation} focusedStretch={focusedStretch} onFocusStretch={setFocusedStretch} onPick={pickPoint} disabled={disabled}
+              navigationFix={drive.fix} followLocation gpsTrail={drive.session?.fixes ?? []} />
             <ul className="map-legend" aria-label="Map legend">
-              <li><i className="line" style={{ background: ROUTE_COLOR }} />ANTROUTE route{result ? ` · ${(result.evaluation.distance_travel_m / 1000).toFixed(2)} km` : ''}</li>
+              <li><i className="line" style={{ background: ROUTE_COLOR }} />ANTROUTE{result ? ` · ${(result.evaluation.distance_travel_m / 1000).toFixed(2)} km` : ''}</li>
               <li><i className="line" style={{ background: BASELINE_COLOR }} />Baseline IACO{baseline ? ` · ${(baseline.evaluation.distance_travel_m / 1000).toFixed(2)} km` : baselineBusy ? ' · running…' : ''}</li>
-              <li><i className="line" style={{ background: '#dc2626' }} />Road closure</li>
               <li><i className="dot" style={{ background: '#15803d' }} />Start location</li>
-              <li><i className="dot" style={{ background: '#be123c' }} />Destinations, in order</li>
+              <li><i className="dot" style={{ background: '#be123c' }} />Destination</li>
               {explanation && explanation.stretches.length > 0 && <><li><i className="line dashed" style={{ borderColor: MISSED_COLOR }} />Better road the ants never found</li><li><i className="line dashed" style={{ borderColor: COSTLIER_COLOR }} />Shorter road, worse on the ten features</li></>}
             </ul>
           </div>
           {datasetMap && <><p className="muted">{datasetMap.segment_count.toLocaleString()} road segments included in the study area, colored by city.</p><div className="feature-list">{datasetMap.bands.map(band => <span key={band.label} style={{ color: band.color }}>{band.label}: {band.lines.length.toLocaleString()}</span>)}</div></>}
-          <p className="muted">{result ? `${result.route.road_ids.length} road segments driven by ANTROUTE, including any re-routing.` : 'Search road names or select points on the map.'} Blue boundaries mark the study area; red segments are closed.</p>
-          {explanation && <RouteExplanationPanel explanation={explanation} note={explanationNote} hour={hour} onShow={index => { setFocusedStretch(index); document.getElementById('route-map')?.scrollIntoView({ behavior: 'smooth' }); }} />}
+          <p className="muted">{result ? `${result.route.road_ids.length} road segments driven by ANTROUTE, including any re-routing.` : 'Search road names or select points on the map.'} Blue boundaries mark the study area.</p>
+          {explanation && <RouteExplanationPanel explanation={explanation} note={explanationNote} hour={conditions.time_of_day} onShow={index => { setFocusedStretch(index); document.getElementById('route-map')?.scrollIntoView({ behavior: 'smooth' }); }} />}
           <p className="attribution">Roads and boundaries © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Flood hazard source: Project NOAH.</p>
         </section>
       {runs.length > 0 && <section className="card route-summary">

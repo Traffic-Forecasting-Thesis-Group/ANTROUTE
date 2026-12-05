@@ -149,6 +149,13 @@ def test_trip_api(loop_network, monkeypatch):
         body = client.post("/routes/trip", json=payload).json()  # algorithm defaults to antroute
         assert body["algorithm"]["name"] == "antroute"
         assert body["route"]["road_ids"] == ["ab", "ba", "ad"]
+        # Navigation road ranges must match the concatenated geometry, including a return visit.
+        lookup = {road.id: road for road in loop_network.roads}
+        for segment in body["route"]["segments"]:
+            road = lookup[segment["road_id"]]
+            start, end = segment["geometry_start"], segment["geometry_end"]
+            assert body["route"]["geometry"][start:end + 1] == [list(point) for point in road.geometry]
+            assert segment["distance_m"] == road.distance_m
         assert {"distance_travel_m", "path_cost", "search_time_ms", "response_time_ms", "recalculation_time_ms", "detection_delay_s",
                 "computational_time_ms", "reroutes", "convergence"} <= set(body["evaluation"])
         assert body["evaluation"]["detection_delay_s"] == [pytest.approx(4)]  # Closure at 6 s, seen on arrival at b at 10 s.

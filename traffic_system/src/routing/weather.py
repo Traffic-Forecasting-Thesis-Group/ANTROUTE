@@ -1,5 +1,6 @@
 """Observed weather collection and its explicitly estimated routing effects."""
 import os
+import time
 from datetime import datetime, timezone
 
 import requests
@@ -39,19 +40,42 @@ def observed_effect(observation: dict, scenarios: dict) -> WeatherEffect:
     return WeatherEffect.model_validate(scenarios[weather_condition(observation)])
 
 
+def _current_response(key: str, query: str, city: str):
+    """Retry temporary throttling only, respecting bounded Retry-After guidance."""
+    for attempt in range(3):
+        try:
+            response = requests.get("https://api.weatherstack.com/current", params={
+                "access_key": key, "query": query, "units": "m",
+            }, timeout=10)
+        except requests.RequestException:
+            raise RuntimeError(f"Weather connection failed for {city}") from None
+        if response.status_code != 429 or attempt == 2:
+            return response
+        try:
+            code = response.json().get("error", {}).get("code")
+        except (ValueError, AttributeError):
+            code = None
+        if code == 104:  # Monthly allowance: another immediate request cannot resolve it.
+            return response
+        try:
+            delay = float(response.headers.get("Retry-After", 2))
+        except (ValueError, TypeError):
+            return response
+        if not 0 <= delay <= 30:
+            return response  # Leave longer deferrals to the next scheduled collection.
+        time.sleep(max(2, delay))
+
+
 def fetch_current_weather(boundaries: dict) -> dict:
     key = os.getenv("WEATHERSTACK_API_KEY", "")
     if not key:
         raise ValueError("WEATHERSTACK_API_KEY is not configured")
     observations = {}
-    for city, geometry in boundaries.items():
+    for index, (city, geometry) in enumerate(boundaries.items()):
+        if index:
+            time.sleep(1.1)  # Avoid a burst of five provider requests at each hourly capture.
         point = shape(geometry).representative_point()
-        try:
-            response = requests.get("https://api.weatherstack.com/current", params={
-                "access_key": key, "query": f"{point.y},{point.x}", "units": "m",
-            }, timeout=10)
-        except requests.RequestException:
-            raise RuntimeError(f"Weather connection failed for {city}") from None
+        response = _current_response(key, f"{point.y},{point.x}", city)
         if response.status_code != 200:
             raise RuntimeError(f"Weather request failed for {city}: HTTP {response.status_code}")
         try:
