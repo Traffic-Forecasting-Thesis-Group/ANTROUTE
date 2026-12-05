@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -55,14 +56,14 @@ def tunnel_binary(explicit=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--allowed-email", action="append", required=True,
-                        help="Team email allowed to sign in; repeat this flag or use a comma-separated list")
+    parser.add_argument("--allowed-email", action="append", default=[],
+                        help="Optional additional email restriction; a generated team login is always required")
     parser.add_argument("--backend", default="http://127.0.0.1:8000")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--cloudflared", type=Path)
     parser.add_argument("--skip-build", action="store_true", help="Use an existing build already configured with VITE_API_URL=/api")
     args = parser.parse_args()
-    emails = allowed_team_emails(args.allowed_email)
+    emails = allowed_team_emails(args.allowed_email) if args.allowed_email else []
     with urllib.request.urlopen(args.backend.rstrip("/") + "/conditions/live", timeout=120) as response:
         status = json.load(response)
     if not status.get("ready") or not status.get("collector", {}).get("enabled"):
@@ -78,17 +79,26 @@ def main():
     children = []
     state = ROOT / ".antroute/share"
     state.mkdir(parents=True, exist_ok=True)
+    credentials_path = state / "team_login.json"
+    if not credentials_path.exists():
+        with os.fdopen(os.open(credentials_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as handle:
+            json.dump({"username": "antroute", "password": secrets.token_urlsafe(24)}, handle, indent=2)
+    credentials = json.loads(credentials_path.read_text(encoding="utf-8"))
     logfile = state / "tunnel.log"
     options = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
     try:
         children.append(subprocess.Popen([sys.executable, str(ROOT / "scripts/share_server.py"),
-            "--directory", str(ROOT / "frontend/dist"), "--backend", args.backend, "--port", str(args.port)], cwd=ROOT, **options))
+            "--directory", str(ROOT / "frontend/dist"), "--backend", args.backend, "--port", str(args.port),
+            "--credentials-file", str(credentials_path)], cwd=ROOT, **options))
         local = f"http://127.0.0.1:{args.port}"
         for _ in range(30):
             if children[0].poll() is not None:
                 raise RuntimeError("Shared website gateway stopped; check that its port is available")
             try:
-                with urllib.request.urlopen(local + "/api/health", timeout=2):
+                import base64
+                auth = base64.b64encode(f"{credentials['username']}:{credentials['password']}".encode()).decode()
+                request = urllib.request.Request(local + "/api/health", headers={"Authorization": "Basic " + auth})
+                with urllib.request.urlopen(request, timeout=2):
                     break
             except OSError:
                 time.sleep(1)
@@ -110,7 +120,8 @@ def main():
                     (state / "url.txt").write_text(url + "\n", encoding="utf-8")
                     print(f"Shared HTTPS website: {url}", flush=True)
                     print("Send this link to teammates. Keep the live-system and sharing terminals running.", flush=True)
-                    print("Sign-in is restricted to the allowed team email addresses. The temporary address changes after restarting sharing.", flush=True)
+                    print(f"Team login details: {credentials_path} (private local file; do not commit)", flush=True)
+                    print("A team login is required for the website and API. The temporary address changes after restarting sharing.", flush=True)
                     printed = True
                     break
                 time.sleep(1)

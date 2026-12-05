@@ -131,7 +131,7 @@ See [architecture](traffic_system/docs/aco_system_architecture.md#algorithms) fo
 
 ## On-road GPS and PDF reports
 
-For teammates at different locations, run `python scripts/start.py --live`, then `python scripts/share.py --allowed-email you@example.com --allowed-email teammate@example.com` in a second terminal, using your team's actual email addresses. Send the printed temporary HTTPS link to the team; authorized visitors sign in and use the same live backend without local data downloads or provider keys. Keep the host computer and both commands running. See [shared live website instructions](traffic_system/docs/shared_live_website.md).
+For teammates at different locations, run `python scripts/start.py --live`, then `python scripts/share.py` in a second terminal. Send the printed temporary HTTPS link and the private team login from `.antroute/share/team_login.json` to your teammates. They use the same live backend without local data downloads or provider keys. The login is required for the website and API; it is not committed to GitHub. Keep the host computer and both commands running. See [shared live website instructions](traffic_system/docs/shared_live_website.md).
 
 The planner now includes **On-road navigation**: enable GPS, select ANTROUTE or the Cheng baseline, and start/finish a recorded drive identified by its origin and destination. The map follows the device and shows a GPS trail, route progress, and current/next road. **Download route PDF** preserves both model predictions and their ten-criterion explanations; **Download drive PDF** adds recorded measurements and notes. CSV/JSON GPS evidence is also available.
 

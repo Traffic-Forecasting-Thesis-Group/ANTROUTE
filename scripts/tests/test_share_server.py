@@ -1,4 +1,5 @@
 import http.client
+import base64
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -102,12 +103,35 @@ class SharedWebsiteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             make_handler(self.dist, "http://user:password@127.0.0.1:8000")
 
-    def test_sharing_requires_specific_team_emails(self):
+    def test_optional_email_restrictions_require_specific_addresses(self):
         for values in ([], [""], ["*@example.com"], ["not-an-email"]):
             with self.assertRaises(RuntimeError):
                 allowed_team_emails(values)
         self.assertEqual(allowed_team_emails(["A@example.com,b@example.com", "a@example.com"]),
                          ["a@example.com", "b@example.com"])
+
+    def test_team_login_protects_frontend_and_every_api_method(self):
+        credentials = ("antroute", "test-password-that-is-long-enough")
+        self.gateway.RequestHandlerClass = make_handler(self.dist,
+            f"http://127.0.0.1:{self.backend.server_port}", credentials)
+        for method, path in (("GET", "/"), ("HEAD", "/"), ("GET", "/api/conditions/live"), ("POST", "/api/routes/trip")):
+            with self.assertRaises(HTTPError) as failure:
+                urlopen(Request(self.url + path, method=method))
+            self.assertEqual(failure.exception.code, 401)
+            self.assertIn("Basic", failure.exception.headers["WWW-Authenticate"])
+        token = base64.b64encode(":".join(credentials).encode()).decode()
+        with urlopen(Request(self.url + "/api/conditions/live", headers={"Authorization": "Basic " + token})) as response:
+            self.assertEqual(json.load(response)["path"], "/conditions/live")
+        with urlopen(Request(self.url + "/", headers={"Authorization": "Basic " + token})) as response:
+            self.assertIn(b"ANTROUTE", response.read())
+
+    def test_wrong_or_malformed_login_does_not_reach_backend(self):
+        self.gateway.RequestHandlerClass = make_handler(self.dist,
+            f"http://127.0.0.1:{self.backend.server_port}", ("antroute", "test-password-that-is-long-enough"))
+        for header in ("Basic %%%", "Bearer token", "Basic " + base64.b64encode(b"antroute:wrong").decode()):
+            with self.assertRaises(HTTPError) as failure:
+                urlopen(Request(self.url + "/api/conditions/live", headers={"Authorization": header}))
+            self.assertEqual(failure.exception.code, 401)
 
 
 if __name__ == "__main__":

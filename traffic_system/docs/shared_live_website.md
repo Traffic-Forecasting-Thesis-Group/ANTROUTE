@@ -11,12 +11,14 @@ python scripts/start.py --live
 In a second terminal, start sharing:
 
 ```powershell
-python scripts/share.py --allowed-email you@example.com --allowed-email teammate@example.com
+python scripts/share.py
 ```
 
 The sharing command builds the frontend with a same-origin `/api` address, starts a loopback-only gateway, and connects it through Cloudflare. On Windows AMD64, it downloads a pinned official `cloudflared` executable into the ignored `.antroute/tools` directory if needed and verifies its SHA-256. An existing installation or explicit `--cloudflared` executable can also be used.
 
-Replace the example addresses with your team's actual addresses. Send the printed `https://...trycloudflare.com` link to teammates. Cloudflare restricts access to those email addresses; visitors complete its browser sign-in before using the website. The launcher requires an explicit email list and does not start an unauthenticated public tunnel.
+Send the printed `https://...trycloudflare.com` link to teammates, along with the username and password saved in the private local `.antroute/share/team_login.json` file. Their browser asks for this login before loading the website or accessing its API. The launcher generates a strong random password; it never prints that password or commits it to GitHub. The sharing server requires the credential file and does not expose an unauthenticated website or API.
+
+Optional extra email restrictions can be added with `--allowed-email you@example.com --allowed-email teammate@example.com`, using your team's actual addresses. The team password is still required in this mode.
 
 It is a temporary team-testing address. Keep both terminals and the computer running; stopping sharing invalidates the link, and restarting creates a different address. A fixed production address requires a named tunnel/domain or an always-on hosting arrangement. See [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/).
 
